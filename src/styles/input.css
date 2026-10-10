@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+/* =========================================================
+   FONT VARIABLES
+   ========================================================= */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../src/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../src/assets/fonts/plus-jakarta-sans-latin-wght-italic.woff2")
+    format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.1em;
+    word-spacing: 0.05em;
+  }
+}
+
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+@theme {
+  /* Background */
+  --color-background: #f8f9fc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f4f5f9;
+
+  /* Text */
+  --color-text: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #9ca3af;
+
+  /* Borders */
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  /* Brand */
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+
+  /* Color spectrum */
+  --color-purple: #8b5cf6;
+  --color-pink: #ec4899;
+  --color-blue: #3b82f6;
+  --color-cyan: #06b6d4;
+  --color-green: #10b981;
+  --color-yellow: #f59e0b;
+  --color-orange: #f97316;
+  --color-red: #ef4444;
+}
+
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+
+:root {
+  --page-background: #f8f9fc;
+  --page-surface: #ffffff;
+  --page-surface-soft: #f4f5f9;
+
+  --page-text: #111827;
+  --page-text-secondary: #4b5563;
+  --page-text-muted: #9ca3af;
+
+  --page-border: #e5e7eb;
+
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+
+  --blob-opacity: 0.1;
+}
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+.dark {
+  --page-background: #09090b;
+  --page-surface: #111113;
+  --page-surface-soft: #18181b;
+
+  --page-text: #f4f4f5;
+  --page-text-secondary: #a1a1aa;
+  --page-text-muted: #71717a;
+
+  --page-border: #27272a;
+
+  --brand: #a78bfa;
+  --brand-hover: #8b5cf6;
+
+  --blob-opacity: 0.14;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page-background);
+  color: var(--page-text);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+/* =========================================================
+   COLOR BLOBS
+   ========================================================= */
+
+.color-blob {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: var(--blob-opacity);
+  animation: float-blob 18s ease-in-out infinite;
+}
+
+.blob-purple {
+  background: #8b5cf6;
+}
+
+.blob-pink {
+  background: #ec4899;
+}
+
+.blob-blue {
+  background: #3b82f6;
+}
+
+.blob-cyan {
+  background: #06b6d4;
+}
+
+.blob-green {
+  background: #10b981;
+}
+
+.blob-orange {
+  background: #f97316;
+}
+
+.blob-yellow {
+  background: #f59e0b;
+}
+
+.blob-red {
+  background: #ef4444;
+}
+
+.blob-delay-1 {
+  animation-delay: -3s;
+}
+
+.blob-delay-2 {
+  animation-delay: -6s;
+}
+
+.blob-delay-3 {
+  animation-delay: -9s;
+}
+
+.blob-delay-4 {
+  animation-delay: -12s;
+}
+
+@keyframes float-blob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate3d(20px, -25px, 0) scale(1.06);
+  }
+
+  66% {
+    transform: translate3d(-25px, 20px, 0) scale(0.96);
+  }
+}
+
+/* =========================================================
+   GRADIENT TEXT
+   ========================================================= */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #ec4899,
+    #f97316,
+    #f59e0b,
+    #10b981,
+    #06b6d4,
+    #3b82f6,
+    #8b5cf6
+  );
+
+  background-size: 300% auto;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+
+  animation: gradient-flow 8s linear infinite;
+}
+
+@keyframes gradient-flow {
+  to {
+    background-position: 300% center;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

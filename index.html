@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="Discover the unique color hidden inside your name." />
+
+    <meta name="theme-color" content="#f8f9fc" />
+
+    <title>NameColor — Discover Your Name's Color</title>
+
+    <link rel="icon" href="./src/assets/icons/logo.png" type="image/png" />
+
+    <link rel="stylesheet" href="./dist/output.css" />
+
+    <!-- Prevent visible flash when dark mode is stored -->
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+
+<body class="overflow-x-hidden antialiased">
+    <!-- =======================================================
+         BACKGROUND COLOR FIELD
+         ======================================================= -->
+
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <!-- Purple -->
+        <div class="color-blob blob-purple left-[-12rem] top-[-10rem] h-96 w-96"></div>
+
+        <!-- Pink -->
+        <div class="color-blob blob-pink blob-delay-1 right-[-10rem] top-[5rem] h-[28rem] w-[28rem]"></div>
+
+        <!-- Blue -->
+        <div class="color-blob blob-blue blob-delay-2 bottom-[-12rem] left-[10%] h-96 w-96"></div>
+
+        <!-- Cyan -->
+        <div class="color-blob blob-cyan blob-delay-3 bottom-[10%] right-[15%] h-72 w-72"></div>
+
+        <!-- Orange -->
+        <div class="color-blob blob-orange blob-delay-4 left-[42%] top-[20%] h-64 w-64"></div>
+
+        <!-- Green -->
+        <div class="color-blob blob-green blob-delay-2 right-[35%] bottom-[20%] h-64 w-64"></div>
+
+        <!-- Yellow -->
+        <div class="color-blob blob-yellow blob-delay-1 left-[20%] top-[50%] h-52 w-52"></div>
+    </div>
+
+    <!-- =======================================================
+         HEADER
+         ======================================================= -->
+
+    <header
+        class="relative z-20 border-b border-[var(--page-border)]/60 bg-[var(--page-background)]/60 backdrop-blur-xl">
+        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+            <!-- Logo -->
+
+            <a href="/" class="group flex items-center gap-3">
+                <div
+                    class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-violet-600 via-pink-500 to-orange-400 shadow-lg shadow-violet-500/20 transition duration-300 group-hover:rotate-3 group-hover:scale-105">
+                    <!-- Replace with real logo -->
+                    <img src="./src/assets/icons/logo.png" alt="" class="h-12 w-12" />
+
+                    <div class="absolute inset-0 opacity-0 transition group-hover:opacity-100"></div>
+                </div>
+
+                <span class="text-lg font-black tracking-tight text-[var(--page-text)]">
+                    NameColor
+                </span>
+            </a>
+
+            <!-- Navigation -->
+
+            <nav class="hidden items-center gap-8 text-sm font-medium text-[var(--page-text-secondary)] md:flex">
+                <a href="#how-it-works" class="transition duration-200 hover:text-[var(--page-text)]">
+                    How it works
+                </a>
+
+                <a href="#about" class="transition duration-200 hover:text-[var(--page-text)]">
+                    About
+                </a>
+            </nav>
+
+            <!-- Actions -->
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+                    class="group flex h-10 w-10 items-center cursor-pointer justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)]/70 text-[var(--page-text-secondary)] shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:text-[var(--page-text)] hover:shadow-md">
+                    <!-- Replace with sun icon -->
+                    <img src="./src/assets/icons/sun.svg" alt="" class="hidden h-[18px] w-[18px] dark:block" />
+
+                    <!-- Replace with moon icon -->
+                    <img src="./src/assets/icons/moon.svg" alt="" class="h-[18px] w-[18px] dark:hidden" />
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =======================================================
+         MAIN
+         ======================================================= -->
+
+    <main>
+        <!-- =====================================================
+           HERO
+           ===================================================== -->
+
+        <section
+            class="relative flex min-h-[calc(100vh-5rem)] items-center justify-center px-5 pb-16 pt-16 sm:px-8 lg:px-10">
+            <div class="mx-auto w-full max-w-5xl text-center">
+
+                <!-- Color spectrum decoration -->
+
+                <div
+                    class="mx-auto mb-8 flex w-fit items-center gap-1.5 rounded-full border border-[var(--page-border)] bg-[var(--page-surface)]/70 p-1.5 shadow-sm backdrop-blur">
+                    <span class="h-2.5 w-2.5 rounded-full bg-red-500"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-orange-500"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-green-500"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-cyan-500"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-violet-500"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-pink-500"></span>
+                </div>
+
+                <!-- Heading -->
+
+                <h1
+                    class="mx-auto max-w-4xl text-5xl font-black tracking-wide leading-[0.98] text-[var(--page-text)] sm:text-6xl lg:text-8xl">
+                    What color is
+
+                    <span class="gradient-text block pb-5">
+                        your name?
+                    </span>
+                </h1>
+
+                <!-- Description -->
+
+                <p class="mx-auto mt-7 max-w-2xl text-base leading-7 text-[var(--page-text-secondary)] sm:text-lg">
+                    Enter your name and discover the unique color hidden inside it.
+                    One name. One color. Yours.
+                </p>
+
+
+                <!-- =================================================
+                RESULT CARD
+                ================================================= -->
+
+                <div id="result-container" class="mx-auto mt-16  w-full max-w-2xl">
+                    <div
+                        class="overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] text-left shadow-2xl">
+                        <!-- Color -->
+
+                        <div id="color-preview"
+                            class="relative flex h-72 items-center justify-center overflow-hidden bg-violet-600">
+                            <!-- decorative circles -->
+
+                            <div class="absolute -left-24 -top-24 h-64 w-64 rounded-full border border-white/20"></div>
+
+                            <div class="absolute -bottom-32 -right-20 h-80 w-80 rounded-full border border-white/20">
+                            </div>
+
+                            <div
+                                class="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-2xl">
+                            </div>
+
+                            <div class="relative text-center text-white">
+                                <p class="text-xs font-bold uppercase tracking-[0.3em] text-white/70">
+                                    Your color
+                                </p>
+
+                                <p id="result-hex" class="mt-3 text-5xl font-black tracking-tight">
+                                    #7C3AED
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Data -->
+
+                        <div class="p-6 sm:p-8">
+
+                            <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]">
+                                        Your name
+                                    </p>
+
+                                    <h2 id="result-name" class="mt-1 text-2xl font-black text-[var(--page-text)]">
+                                        Korosh
+                                    </h2>
+                                </div>
+
+                                <button id="copy-color" type="button"
+                                    class="inline-flex h-11 items-center justify-center gap-2 cursor-pointer rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-4 text-sm font-semibold text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm">
+                                    <!-- Replace with real copy icon -->
+                                    <img src="./src/assets/icons/copy.svg" alt="" class="h-4 w-4 opacity-60" />
+
+                                    Copy color
+                                </button>
+                            </div>
+
+                            <!-- Values -->
+
+                            <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                <div class="rounded-2xl bg-[var(--page-surface-soft)] p-4">
+                                    <p class="text-xs font-medium text-[var(--page-text-muted)]">
+                                        HEX
+                                    </p>
+
+                                    <p id="result-hex-small"
+                                        class="mt-1 font-mono text-sm font-bold text-[var(--page-text)]">
+                                        #7C3AED
+                                    </p>
+                                </div>
+
+                                <div class="rounded-2xl bg-[var(--page-surface-soft)] p-4">
+                                    <p class="text-xs font-medium text-[var(--page-text-muted)]">
+                                        RGB
+                                    </p>
+
+                                    <p id="result-rgb" class="mt-1 font-mono text-sm font-bold text-[var(--page-text)]">
+                                        124, 58, 237
+                                    </p>
+                                </div>
+
+                                <div class="col-span-2 rounded-2xl bg-[var(--page-surface-soft)] p-4 sm:col-span-1">
+                                    <p class="text-xs font-medium text-[var(--page-text-muted)]">
+                                        HSL
+                                    </p>
+
+                                    <p id="result-hsl" class="mt-1 font-mono text-sm font-bold text-[var(--page-text)]">
+                                        262°, 83%, 58%
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                FORM
+                ================================================= -->
+
+                <form id="name-form" class="mx-auto mt-10 w-full max-w-2xl">
+                    <div
+                        class="rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)]/75 p-2 shadow-[0_25px_80px_-25px_rgba(0,0,0,0.15)] backdrop-blur-xl transition duration-300 focus-within:border-violet-400/60 focus-within:shadow-[0_30px_90px_-25px_rgba(124,58,237,0.22)]">
+                        <div class="flex flex-col gap-2 sm:flex-row">
+
+                            <!-- Input -->
+
+                            <div class="relative flex-1">
+                                <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
+                                    <!-- Replace with real sparkles icon -->
+                                    <img src="./src/assets/icons/sparkles.svg" alt="" class="h-5 w-5 opacity-40" />
+                                </div>
+
+                                <input id="name-input" name="name" type="text" autocomplete="off" spellcheck="false"
+                                    maxlength="30" placeholder="Enter your name..."
+                                    class="h-14 w-full rounded-2xl border-0 bg-[var(--page-surface-soft)] pl-12 pr-4 text-base font-semibold text-[var(--page-text)] outline-none transition placeholder:text-[var(--page-text-muted)] focus:bg-transparent" />
+                            </div>
+
+                            <!-- Button -->
+
+                            <button id="submit-button" type="submit"
+                                class="group relative inline-flex h-14 cursor-pointer shrink-0 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98]">
+                                <span
+                                    class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"></span>
+
+                                <!-- Replace with real sparkles icon -->
+                                <img src="./src/assets/icons/magic-wand.svg" alt=""
+                                    class="relative h-[22px] w-[22px]" />
+
+                                <span class="relative">
+                                    Find my color
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="mt-3 text-xs text-[var(--page-text-muted)]">
+                        Letters only · No spaces or special characters
+                    </p>
+                </form>
+
+                <!-- Scroll -->
+
+                <a href="#how-it-works"
+                    class="mx-auto mt-20 flex w-fit flex-col items-center gap-2 text-[var(--page-text-muted)] transition duration-200 hover:text-[var(--page-text-secondary)]">
+                    <span class="text-xs font-semibold">
+                        Explore
+                    </span>
+
+                    <!-- Replace with real chevron icon -->
+                    <img src="./src/assets/icons/chevron-down.svg" alt="" class="h-4 w-4 animate-bounce opacity-60" />
+                </a>
+            </div>
+        </section>
+
+        <!-- =====================================================
+           HOW IT WORKS
+           ===================================================== -->
+
+        <section id="how-it-works"
+            class="border-y border-[var(--page-border)] bg-[var(--page-surface)]/40 px-5 py-24 backdrop-blur-sm sm:px-8 lg:px-10">
+            <div class="mx-auto max-w-6xl">
+
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500">
+                        How it works
+                    </p>
+
+                    <h2 class="mt-3 text-3xl font-black text-[var(--page-text)] sm:text-4xl">
+                        From name to color.
+                    </h2>
+
+                    <p class="mt-4 text-[var(--page-text-secondary)]">
+                        Three simple steps. One completely unique result.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-5 md:grid-cols-3">
+
+                    <!-- CARD 1 -->
+
+                    <article
+                        class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <div
+                            class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-violet-500/10 blur-2xl transition duration-500 group-hover:bg-violet-500/20">
+                        </div>
+
+                        <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/10">
+                            <!-- Replace -->
+                            <img src="./src/assets/icons/user.svg" alt="" class="h-6 w-6" />
+                        </div>
+
+                        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]">
+                            01
+                        </p>
+
+                        <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                            Enter your name
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]">
+                            Type your name into the input above and let the algorithm
+                            take over.
+                        </p>
+                    </article>
+
+                    <!-- CARD 2 -->
+
+                    <article
+                        class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <div
+                            class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-pink-500/10 blur-2xl transition duration-500 group-hover:bg-pink-500/20">
+                        </div>
+
+                        <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-500/10">
+                            <!-- Replace -->
+                            <img src="./src/assets/icons/cpu.svg" alt="" class="h-6 w-6" />
+                        </div>
+
+                        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]">
+                            02
+                        </p>
+
+                        <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                            We calculate
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]">
+                            Your name is transformed through a deterministic color
+                            algorithm.
+                        </p>
+                    </article>
+
+                    <!-- CARD 3 -->
+
+                    <article
+                        class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <div
+                            class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-cyan-500/10 blur-2xl transition duration-500 group-hover:bg-cyan-500/20">
+                        </div>
+
+                        <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10">
+                            <!-- Replace -->
+                            <img src="./src/assets/icons/palette.svg" alt="" class="h-6 w-6" />
+                        </div>
+
+                        <p class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]">
+                            03
+                        </p>
+
+                        <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                            Discover your color
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]">
+                            Get your unique color with HEX, RGB and HSL values.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+           ABOUT
+           ===================================================== -->
+
+        <section id="about" class="px-5 py-24 sm:px-8 lg:px-10">
+            <div
+                class="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] dark:bg-gray-950 bg-white px-7 py-16 text-center shadow-2xl sm:px-12">
+                <!-- Color atmosphere -->
+
+                <div class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-violet-600/30 blur-3xl"></div>
+
+                <div class="absolute -right-20 bottom-[-5rem] h-64 w-64 rounded-full bg-pink-500/30 blur-3xl"></div>
+
+                <div
+                    class="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-3xl">
+                </div>
+
+                <div class="relative">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-violet-400">
+                        NameColor
+                    </p>
+
+                    <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-black dark:text-white text-black sm:text-5xl">
+                        Every name deserves
+                        <span class="text-violet-400">
+                            a color.
+                        </span>
+                    </h2>
+
+                    <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+                        A small experiment exploring how names can be transformed
+                        into something visual, personal and unique.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =======================================================
+         FOOTER
+         ======================================================= -->
+
+    <footer class="border-t border-[var(--page-border)] px-5 py-8 sm:px-8 lg:px-10">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row">
+            <p class="text-sm text-[var(--page-text-muted)]">
+                © 2026 NameColor. Made with curiosity.
+            </p>
+
+            <div class="flex items-center gap-5">
+                <a href="#" class="text-sm text-[var(--page-text-muted)] transition hover:text-[var(--page-text)]">
+                    Privacy
+                </a>
+
+                <a href="#" class="text-sm text-[var(--page-text-muted)] transition hover:text-[var(--page-text)]">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =======================================================
+         JAVASCRIPT
+         ======================================================= -->
+
+    <script src="./js/main.js" type="module"></script>
+</body>
+
+</html>
