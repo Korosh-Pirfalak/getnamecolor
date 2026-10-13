@@ -60,7 +60,6 @@
         class="relative z-20 border-b border-[var(--page-border)]/60 bg-[var(--page-background)]/60 backdrop-blur-xl">
         <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
             <!-- Logo -->
-
             <a href="/" class="group flex items-center gap-3">
                 <div
                     class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-violet-600 via-pink-500 to-orange-400 shadow-lg shadow-violet-500/20 transition duration-300 group-hover:rotate-3 group-hover:scale-105">
@@ -76,7 +75,6 @@
             </a>
 
             <!-- Navigation -->
-
             <nav class="hidden items-center gap-8 text-sm font-medium text-[var(--page-text-secondary)] md:flex">
                 <a href="#how-it-works" class="transition duration-200 hover:text-[var(--page-text)]">
                     How it works
@@ -88,7 +86,6 @@
             </nav>
 
             <!-- Actions -->
-
             <div class="flex items-center gap-2">
                 <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
                     class="group flex h-10 w-10 items-center cursor-pointer justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)]/70 text-[var(--page-text-secondary)] shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:text-[var(--page-text)] hover:shadow-md">
@@ -152,7 +149,7 @@
                 RESULT CARD
                 ================================================= -->
 
-                <div id="result-container" class="mx-auto mt-16  w-full max-w-2xl">
+                <div id="result-container" class="mx-auto mt-16  w-full max-w-2xl hidden">
                     <div
                         class="overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] text-left shadow-2xl">
                         <!-- Color -->
@@ -283,10 +280,16 @@
                         </div>
                     </div>
 
-                    <p class="mt-3 text-xs text-[var(--page-text-muted)]">
+                    <p class="mt-3 text-[.9rem] text-[var(--page-text-muted)]">
                         Letters only · No spaces or special characters
                     </p>
                 </form>
+
+                <!-- Error Message -->
+
+                <div id="error-container">
+
+                </div>
 
                 <!-- Scroll -->
 
@@ -474,7 +477,7 @@
          JAVASCRIPT
          ======================================================= -->
 
-    <script src="./js/main.js" type="module"></script>
+    <script src="./src/js/main.js" type="module"></script>
 </body>
 
 </html>
