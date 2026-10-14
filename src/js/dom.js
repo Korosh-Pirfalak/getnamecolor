@@ -1,6 +1,10 @@
 export const nameInput = document.querySelector("#name-input");
 export const nameForm = document.querySelector("#name-form");
+
 export const themeToggle = document.querySelector("#theme-toggle");
+export const root = document.documentElement;
+export const themeColor = document.querySelector('meta[name="theme-color"]');
+
 export const resultContainer = document.querySelector("#result-container");
 export const colorPreview = document.querySelector("#color-preview");
 export const resultName = document.querySelector("#result-name");

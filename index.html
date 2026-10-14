@@ -3,7 +3,6 @@
 
 <head>
     <meta charset="UTF-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <meta name="description" content="Discover the unique color hidden inside your name." />
@@ -14,14 +13,20 @@
 
     <link rel="icon" href="./src/assets/icons/logo.png" type="image/png" />
 
-    <link rel="stylesheet" href="./dist/output.css" />
-
-    <!-- Prevent visible flash when dark mode is stored -->
+    <!-- Apply the saved theme before the page renders -->
     <script>
-        if (localStorage.getItem("theme") === "dark") {
+        try {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark" || savedTheme === null) {
+                document.documentElement.classList.add("dark");
+            }
+        } catch (error) {
             document.documentElement.classList.add("dark");
         }
     </script>
+
+    <link rel="stylesheet" href="./dist/output.css" />
 </head>
 
 <body class="overflow-x-hidden antialiased">
@@ -37,19 +42,19 @@
         <div class="color-blob blob-pink blob-delay-1 right-[-10rem] top-[5rem] h-[28rem] w-[28rem]"></div>
 
         <!-- Blue -->
-        <div class="color-blob blob-blue blob-delay-2 bottom-[-12rem] left-[10%] h-96 w-96"></div>
+        <div class="color-blob blob-blue blob-delay-2 bottom-[-12rem] left-[0%] h-96 w-96"></div>
 
         <!-- Cyan -->
-        <div class="color-blob blob-cyan blob-delay-3 bottom-[10%] right-[15%] h-72 w-72"></div>
+        <div class="color-blob blob-cyan blob-delay-3 bottom-[-3%] right-[5%] h-72 w-72"></div>
 
         <!-- Orange -->
-        <div class="color-blob blob-orange blob-delay-4 left-[42%] top-[20%] h-64 w-64"></div>
+        <div class="color-blob blob-orange blob-delay-4 left-[55%] top-[20%] h-64 w-64"></div>
 
         <!-- Green -->
-        <div class="color-blob blob-green blob-delay-2 right-[35%] bottom-[20%] h-64 w-64"></div>
+        <div class="color-blob blob-green blob-delay-2 right-[38%] bottom-[10%] h-64 w-64"></div>
 
         <!-- Yellow -->
-        <div class="color-blob blob-yellow blob-delay-1 left-[20%] top-[50%] h-52 w-52"></div>
+        <div class="color-blob blob-yellow blob-delay-1 left-[20%] top-[40%] h-52 w-52"></div>
     </div>
 
     <!-- =======================================================
@@ -87,12 +92,10 @@
 
             <!-- Actions -->
             <div class="flex items-center gap-2">
-                <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
-                    class="group flex h-10 w-10 items-center cursor-pointer justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)]/70 text-[var(--page-text-secondary)] shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:text-[var(--page-text)] hover:shadow-md">
-                    <!-- Replace with sun icon -->
+                <button id="theme-toggle" type="button" aria-label="Switch to dark mode"
+                    class="group flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)]/70 text-[var(--page-text-secondary)] shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:text-[var(--page-text)] hover:shadow-md">
                     <img src="./src/assets/icons/sun.svg" alt="" class="hidden h-[18px] w-[18px] dark:block" />
 
-                    <!-- Replace with moon icon -->
                     <img src="./src/assets/icons/moon.svg" alt="" class="h-[18px] w-[18px] dark:hidden" />
                 </button>
             </div>
@@ -149,7 +152,7 @@
                 RESULT CARD
                 ================================================= -->
 
-                <div id="result-container" class="mx-auto mt-16  w-full max-w-2xl hidden">
+                <div id="result-container" class="mx-auto mt-16  w-full max-w-2xl">
                     <div
                         class="overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] text-left shadow-2xl">
                         <!-- Color -->
@@ -196,7 +199,8 @@
                                 <button id="copy-color" type="button"
                                     class="inline-flex h-11 items-center justify-center gap-2 cursor-pointer rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-4 text-sm font-semibold text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm">
                                     <!-- Replace with real copy icon -->
-                                    <img src="./src/assets/icons/copy.svg" alt="" class="h-4 w-4 opacity-60" />
+                                    <img src="./src/assets/icons/copy.svg" alt="copy"
+                                        class="h-4 w-4 opacity-60 dark:brightness-0 dark:invert" />
 
                                     Copy color
                                 </button>
@@ -254,7 +258,8 @@
                             <div class="relative flex-1">
                                 <div class="pointer-events-none absolute inset-y-0 left-4 flex items-center">
                                     <!-- Replace with real sparkles icon -->
-                                    <img src="./src/assets/icons/sparkles.svg" alt="" class="h-5 w-5 opacity-40" />
+                                    <img src="./src/assets/icons/sparkles.svg" alt=""
+                                        class="h-5 w-5 opacity-40 dark:brightness-0 dark:invert dark:opacity-70" />
                                 </div>
 
                                 <input id="name-input" name="name" type="text" autocomplete="off" spellcheck="false"
@@ -300,7 +305,8 @@
                     </span>
 
                     <!-- Replace with real chevron icon -->
-                    <img src="./src/assets/icons/chevron-down.svg" alt="" class="h-4 w-4 animate-bounce opacity-60" />
+                    <img src="./src/assets/icons/chevron-down.svg" alt=""
+                        class="h-4 w-4 animate-bounce opacity-60 dark:brightness-0 dark:invert" />
                 </a>
             </div>
         </section>
@@ -337,7 +343,8 @@
                             class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-violet-500/10 blur-2xl transition duration-500 group-hover:bg-violet-500/20">
                         </div>
 
-                        <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/10">
+                        <div
+                            class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/10 dark:bg-violet-500">
                             <!-- Replace -->
                             <img src="./src/assets/icons/user.svg" alt="" class="h-6 w-6" />
                         </div>
@@ -364,7 +371,8 @@
                             class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-pink-500/10 blur-2xl transition duration-500 group-hover:bg-pink-500/20">
                         </div>
 
-                        <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-500/10">
+                        <div
+                            class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-500/10 dark:bg-pink-500">
                             <!-- Replace -->
                             <img src="./src/assets/icons/cpu.svg" alt="" class="h-6 w-6" />
                         </div>
@@ -391,7 +399,8 @@
                             class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-cyan-500/10 blur-2xl transition duration-500 group-hover:bg-cyan-500/20">
                         </div>
 
-                        <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10">
+                        <div
+                            class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 dark:bg-cyan">
                             <!-- Replace -->
                             <img src="./src/assets/icons/palette.svg" alt="" class="h-6 w-6" />
                         </div>
@@ -419,30 +428,30 @@
 
         <section id="about" class="px-5 py-24 sm:px-8 lg:px-10">
             <div
-                class="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] dark:bg-gray-950 bg-white px-7 py-16 text-center shadow-2xl sm:px-12">
+                class="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] px-7 py-16 text-center shadow-2xl sm:px-12">
                 <!-- Color atmosphere -->
 
-                <div class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-violet-600/30 blur-3xl"></div>
+                <div class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-violet-600/20 blur-3xl"></div>
 
-                <div class="absolute -right-20 bottom-[-5rem] h-64 w-64 rounded-full bg-pink-500/30 blur-3xl"></div>
+                <div class="absolute -right-20 bottom-[-5rem] h-64 w-64 rounded-full bg-pink-500/20 blur-3xl"></div>
 
                 <div
                     class="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-3xl">
                 </div>
 
                 <div class="relative">
-                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-violet-400">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500">
                         NameColor
                     </p>
 
-                    <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-black dark:text-white text-black sm:text-5xl">
+                    <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-black text-[var(--page-text)] sm:text-5xl">
                         Every name deserves
-                        <span class="text-violet-400">
+                        <span class="text-violet-500">
                             a color.
                         </span>
                     </h2>
 
-                    <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+                    <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[var(--page-text-secondary)] sm:text-base">
                         A small experiment exploring how names can be transformed
                         into something visual, personal and unique.
                     </p>
