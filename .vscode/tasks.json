@@ -2,11 +2,41 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Tailwind Watch",
+      "label": "Vite Dev Server",
       "type": "shell",
       "command": "npm run dev",
       "isBackground": true,
-      "problemMatcher": [],
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^> dev$",
+          "endsPattern": "^\\s*➜\\s+Local:"
+        }
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    },
+    {
+      "label": "Tailwind Watch",
+      "type": "shell",
+      "command": "npm run tailwind",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "tailwind",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^> tailwind$",
+          "endsPattern": "^Done in "
+        }
+      },
       "runOptions": {
         "runOn": "folderOpen"
       }

@@ -1,9 +1,15 @@
 {
   "scripts": {
-    "dev": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./dist/output.css --watch"
+    "dev": "vite",
+    "tailwind": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./dist/output.css --watch"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
+    "culori": "^4.0.2",
+    "imurmurhash": "^0.1.4",
     "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "vite": "^8.3.4"
   }
 }

@@ -1,12 +1,14 @@
-import { nameInput } from "../dom.js";
-import { displayError, hideError } from "../ui/result.js";
+import { nameInput, errorContainer } from "../dom.js";
+import { displayError, hideElement, resultCart } from "../ui/result.js";
+import { hashName } from "../color/hash.js";
+import { generateColor } from "../color/color.js";
 
 export function validateForm(e) {
   e.preventDefault();
 
-  const nameInputValue = nameInput.value.trim();
+  const nameInputValue = nameInput.value.trim().toLowerCase();
 
-  hideError();
+  hideElement(errorContainer);
 
   const result = validateName(nameInputValue);
 
@@ -38,6 +40,10 @@ export function validateForm(e) {
   }
 
   nameInput.value = "";
+  const hash = hashName(nameInputValue);
+  const color = generateColor(hash);
+
+  resultCart(nameInputValue, color);
 }
 
 function validateName(name) {
