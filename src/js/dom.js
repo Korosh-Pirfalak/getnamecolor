@@ -17,3 +17,5 @@ export const resultHsl = document.querySelector("#result-hsl");
 export const copyColorButton = document.querySelector("#copy-color");
 
 export const errorContainer = document.querySelector("#error-container");
+
+export const toastContainer = document.querySelector("#toast-container");

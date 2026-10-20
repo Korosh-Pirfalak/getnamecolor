@@ -2,6 +2,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@source "../js";
+
 /* =========================================================
    FONT VARIABLES
    ========================================================= */
@@ -271,4 +273,12 @@ body {
   .animate-error-pop {
     animation: none;
   }
+}
+
+#result-hex::selection,
+#result-hex-small::selection,
+#result-rgb::selection,
+#result-hsl::selection {
+  background-color: rgb(172 154 0 / 25%) !important;
+  color: inherit;
 }
