@@ -2,6 +2,7 @@ import { nameInput, errorContainer } from "../dom.js";
 import { displayError, hideElement, resultCart } from "../ui/result.js";
 import { hashName } from "../color/hash.js";
 import { generateColor } from "../color/color.js";
+import { animateColor } from "../ui/color-animation.js";
 
 export function validateForm(e) {
   e.preventDefault();
@@ -44,6 +45,7 @@ export function validateForm(e) {
   const color = generateColor(hash);
 
   resultCart(nameInputValue, color);
+  animateColor(nameInputValue, color);
 }
 
 function validateName(name) {

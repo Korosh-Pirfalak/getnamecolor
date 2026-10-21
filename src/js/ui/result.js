@@ -2,6 +2,7 @@ import { errorContainer, resultContainer, root } from "../dom.js";
 import warningIcon from "../../assets/icons/warning-circle.svg";
 import warningDarkIcon from "../../assets/icons/warning-circle-dark.svg";
 import copyIcon from "../../assets/icons/copy.svg";
+import { smoothScrollTo } from "./smooth-scroll.js";
 
 export function displayError(title, description) {
   // Clear any previously displayed error
@@ -64,7 +65,7 @@ export function resultCart(name, color) {
 
   // Build the result card's HTML structure
   resultContainer.innerHTML = `
-    <div class="overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] text-left shadow-2xl">
+    <div class="result-card-enter overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] text-left shadow-2xl">
       <div
         id="color-preview"
         class="relative flex h-72 items-center justify-center overflow-hidden"
@@ -185,6 +186,11 @@ export function resultCart(name, color) {
 
   // Set the copy button's icon
   resultContainer.querySelector("#copy-icon").src = copyIcon;
+
+  const targetY =
+    resultContainer.getBoundingClientRect().top + window.scrollY - 70;
+
+  smoothScrollTo(targetY, 700);
 }
 
 export function updateWarningIcon() {
