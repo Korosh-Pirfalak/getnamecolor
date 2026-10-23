@@ -297,10 +297,54 @@ body {
   }
 }
 
-#result-hex::selection,
+/* #result-hex::selection,
 #result-hex-small::selection,
 #result-rgb::selection,
 #result-hsl::selection {
   background-color: rgb(172 154 0 / 25%) !important;
   color: inherit;
+} */
+
+/* Color spectrum animation */
+
+.color-spectrum .spectrum-dot {
+  transition: background-color 150ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color-spectrum .spectrum-dot {
+    transition: none;
+  }
+}
+
+.spectrum-dot:nth-child(1) {
+  background-color: #ef4444;
+}
+
+.spectrum-dot:nth-child(2) {
+  background-color: #f97316;
+}
+
+.spectrum-dot:nth-child(3) {
+  background-color: #eab308;
+}
+
+.spectrum-dot:nth-child(4) {
+  background-color: #22c55e;
+}
+
+.spectrum-dot:nth-child(5) {
+  background-color: #06b6d4;
+}
+
+.spectrum-dot:nth-child(6) {
+  background-color: #3b82f6;
+}
+
+.spectrum-dot:nth-child(7) {
+  background-color: #8b5cf6;
+}
+
+.spectrum-dot:nth-child(8) {
+  background-color: #ec4899;
 }

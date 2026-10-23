@@ -1,4 +1,4 @@
-import { resultContainer } from "../dom.js";
+import { resultContainer, dots } from "../dom.js";
 import { hashName } from "../color/hash.js";
 import { generateColor } from "../color/color.js";
 
@@ -49,4 +49,31 @@ export function animateColor(name, finalColor) {
     updateColor(temporaryColor);
     frame++;
   }, 70);
+}
+
+export function animateColorSpectrum() {
+  const colors = [
+    "#ef4444", // Red
+    "#f97316", // Orange
+    "#eab308", // Yellow
+    "#22c55e", // Green
+    "#06b6d4", // Cyan
+    "#3b82f6", // Blue
+    "#8b5cf6", // Violet
+    "#ec4899", // Pink
+  ];
+
+  if (dots.length !== colors.length) return;
+
+  dots.forEach((dot, index) => {
+    dot.style.backgroundColor = colors[index];
+  });
+
+  setInterval(() => {
+    colors.push(colors.shift());
+
+    dots.forEach((dot, index) => {
+      dot.style.backgroundColor = colors[index];
+    });
+  }, 180);
 }

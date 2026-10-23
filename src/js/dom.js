@@ -19,3 +19,5 @@ export const copyColorButton = document.querySelector("#copy-color");
 export const errorContainer = document.querySelector("#error-container");
 
 export const toastContainer = document.querySelector("#toast-container");
+
+export const dots = document.querySelectorAll(".color-spectrum .spectrum-dot");

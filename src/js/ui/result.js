@@ -59,6 +59,8 @@ function showElement(element) {
   element.classList.remove("hidden");
 }
 
+let colorGridObserver;
+
 export function resultCart(name, color) {
   // Make the result container visible
   showElement(resultContainer);
@@ -119,25 +121,81 @@ export function resultCart(name, color) {
         </div>
 
         <!-- Display the color values in different formats -->
-        <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div class="rounded-2xl bg-[var(--page-surface-soft)] p-4">
-            <p class="text-xs font-medium text-[var(--page-text-muted)]">HEX</p>
-            <p id="result-hex-small" data-copy-value="" class="mt-1 cursor-pointer break-all font-mono text-sm font-bold text-[var(--page-text)]"></p>
-          </div>
+        <div
+        id="color-values-grid"
+        class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3"
+        >
+          <!-- HEX -->
+          <button
+            type="button"
+            data-copy-format="hex"
+            data-copy-value=""
+            aria-label="Copy HEX color"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <span class="flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-[var(--page-text-muted)]">HEX</span>
+              <img
+                src=""
+                alt=""
+                class="h-4 w-4 shrink-0 opacity-60 dark:brightness-0 dark:invert"
+              />
+            </span>
+            <span
+              id="result-hex-small"
+              class="mt-2 block break-all font-mono text-sm font-bold text-[var(--page-text)]">
+            </span>
+          </button>
 
-          <div class="rounded-2xl bg-[var(--page-surface-soft)] p-4">
-            <p class="text-xs font-medium text-[var(--page-text-muted)]">RGB</p>
-            <p id="result-rgb" data-copy-value="" class="mt-1 cursor-pointer break-words font-mono text-sm font-bold text-[var(--page-text)]"></p>
-          </div>
+          <!-- RGB -->
+          <button
+            type="button"
+            data-copy-format="rgb"
+            data-copy-value=""
+            aria-label="Copy RGB color"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <span class="flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-[var(--page-text-muted)]">RGB</span>
+              <img
+                src=""
+                alt=""
+                class="h-4 w-4 shrink-0 opacity-60 dark:brightness-0 dark:invert"
+              />
+            </span>
+            <span
+              id="result-rgb"
+              class="mt-2 block break-words font-mono text-sm font-bold text-[var(--page-text)]">
+            </span>
+          </button>
 
-          <div class="col-span-2 rounded-2xl bg-[var(--page-surface-soft)] p-4 sm:col-span-1">
-            <p class="text-xs font-medium text-[var(--page-text-muted)]">HSL</p>
-            <p id="result-hsl" data-copy-value="" class="mt-1 cursor-pointer break-words font-mono text-sm font-bold text-[var(--page-text)]"></p>
-          </div>
+          <!-- HSL -->
+          <button
+            type="button"
+            data-copy-format="hsl"
+            data-copy-value=""
+            aria-label="Copy HSL color"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <span class="flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-[var(--page-text-muted)]">HSL</span>
+              <img
+                src=""
+                alt=""
+                class="h-4 w-4 shrink-0 opacity-60 dark:brightness-0 dark:invert"
+              />
+            </span>
+            <span
+              id="result-hsl"
+              class="mt-2 block break-words font-mono text-sm font-bold text-[var(--page-text)]">
+            </span>
+          </button>
         </div>
       </div>
     </div>
   `;
+
+  observeColorGridLayout();
 
   // Prepare the color values for display and copying
   const hex = color.hex.toUpperCase();
@@ -158,39 +216,64 @@ export function resultCart(name, color) {
   const resultName = resultContainer.querySelector("#result-name");
   resultName.textContent = name;
 
-  // Update both HEX displays with the same value
+  // Display both HEX values
   const hexElements = resultContainer.querySelectorAll(
     "#result-hex, #result-hex-small",
   );
 
   hexElements.forEach((element) => {
     element.textContent = hex;
-
-    // Store the value that should be copied when this element is clicked
-    element.dataset.copyValue = hex;
   });
 
-  // Display the RGB value and store its CSS-compatible copy format
-  const rgbElement = resultContainer.querySelector("#result-rgb");
+  // Set the copy value for each format card
+  resultContainer.querySelector('[data-copy-format="hex"]').dataset.copyValue =
+    hex;
 
-  rgbElement.textContent = rgb;
-  rgbElement.dataset.copyValue = rgbCopy;
+  resultContainer.querySelector('[data-copy-format="rgb"]').dataset.copyValue =
+    rgbCopy;
 
-  // Display the HSL value and store its CSS-compatible copy format
+  resultContainer.querySelector('[data-copy-format="hsl"]').dataset.copyValue =
+    hslCopy;
+
+  // Display RGB and HSL values
+  resultContainer.querySelector("#result-rgb").textContent = rgb;
   resultContainer.querySelector("#result-hsl").textContent = hsl;
-  resultContainer.querySelector("#result-hsl").dataset.copyValue = hslCopy;
 
-  // Set the main copy button to copy the HEX value
+  // Set the main copy button to copy HEX
   const copyButton = resultContainer.querySelector("#copy-color");
   copyButton.dataset.copyValue = hex;
 
-  // Set the copy button's icon
+  // Set the copy icons
   resultContainer.querySelector("#copy-icon").src = copyIcon;
+
+  resultContainer.querySelectorAll("[data-copy-format] img").forEach((icon) => {
+    icon.src = copyIcon;
+  });
 
   const targetY =
     resultContainer.getBoundingClientRect().top + window.scrollY - 70;
 
-  smoothScrollTo(targetY, 700);
+  smoothScrollTo(targetY);
+}
+
+function observeColorGridLayout() {
+  const grid = document.querySelector("#color-values-grid");
+  const hexCard = grid?.querySelector('[data-copy-format="hex"]');
+
+  if (!grid || !hexCard) return;
+
+  colorGridObserver?.disconnect();
+
+  colorGridObserver = new ResizeObserver(([entry]) => {
+    const isCompact = entry.contentRect.width < 595;
+
+    grid.classList.toggle("sm:grid-cols-2", isCompact);
+    grid.classList.toggle("sm:grid-cols-3", !isCompact);
+
+    hexCard.classList.toggle("sm:col-span-2", isCompact);
+  });
+
+  colorGridObserver.observe(grid);
 }
 
 export function updateWarningIcon() {

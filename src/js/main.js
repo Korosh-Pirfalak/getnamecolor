@@ -2,6 +2,7 @@ import { validateForm } from "./utils/validation.js";
 import { nameForm, themeToggle, root, resultContainer } from "./dom.js";
 import { toggleTheme, saveTheme, updateThemeColor } from "./ui/theme.js";
 import { showToast } from "./ui/toast.js";
+import { animateColorSpectrum } from "./ui/color-animation.js";
 
 nameForm.addEventListener("submit", validateForm);
 
@@ -39,3 +40,5 @@ resultContainer.addEventListener("click", async (event) => {
     showToast("Could not copy the color.", "error");
   }
 });
+
+animateColorSpectrum();

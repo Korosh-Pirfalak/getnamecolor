@@ -8,7 +8,7 @@ import { root, toastContainer } from "../dom.js";
 const MAX_TOASTS = 3;
 
 // Time before a toast starts disappearing (in milliseconds)
-const TOAST_DURATION = 30000;
+const TOAST_DURATION = 3000;
 
 // Duration of the exit animation before removing the toast (in milliseconds)
 const EXIT_DURATION = 350;
