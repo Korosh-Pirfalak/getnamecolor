@@ -250,8 +250,12 @@ export function resultCart(name, color) {
     icon.src = copyIcon;
   });
 
+  const width = window.innerWidth;
+
+  const offset = width < 640 ? 16 : width < 725 ? 32 : 70;
+
   const targetY =
-    resultContainer.getBoundingClientRect().top + window.scrollY - 70;
+    resultContainer.getBoundingClientRect().top + window.scrollY - offset;
 
   smoothScrollTo(targetY);
 }
