@@ -1,4 +1,4 @@
-import { errorContainer, resultContainer, root } from "../dom.js";
+import { errorContainer, resultContainer, root, errorSlot } from "../dom.js";
 import warningIcon from "../../assets/icons/warning-circle.svg";
 import warningDarkIcon from "../../assets/icons/warning-circle-dark.svg";
 import copyIcon from "../../assets/icons/copy.svg";
@@ -46,7 +46,7 @@ export function displayError(title, description) {
   updateWarningIcon();
 
   // Make the error container visible
-  showElement(errorContainer);
+  errorSlot.classList.replace("grid-rows-[0fr]", "grid-rows-[1fr]");
 }
 
 export function hideElement(element) {

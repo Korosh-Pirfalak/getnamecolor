@@ -1,10 +1,21 @@
-import { validateForm } from "./utils/validation.js";
-import { nameForm, themeToggle, root, resultContainer } from "./dom.js";
 import { toggleTheme, saveTheme, updateThemeColor } from "./ui/theme.js";
 import { showToast } from "./ui/toast.js";
 import { animateColorSpectrum } from "./ui/color-animation.js";
+import { validateForm } from "./utils/validation.js";
+import { nameForm, themeToggle, root, resultContainer } from "./dom.js";
+import { copyText } from "./utils/clipboard.js";
+import { loadNameFromUrl } from "./utils/name-url.js";
+import { updateNameUrl } from "./utils/name-url.js";
 
-nameForm.addEventListener("submit", validateForm);
+loadNameFromUrl();
+
+nameForm.addEventListener("submit", (event) => {
+  const name = validateForm(event);
+
+  if (name) {
+    updateNameUrl(name);
+  }
+});
 
 themeToggle.addEventListener("click", () => {
   toggleTheme();
@@ -34,7 +45,7 @@ resultContainer.addEventListener("click", async (event) => {
   if (!value) return;
 
   try {
-    await navigator.clipboard.writeText(value);
+    await copyText(value);
     showToast("Color copied successfully!");
   } catch {
     showToast("Could not copy the color.", "error");

@@ -1,15 +1,24 @@
-import { nameInput, errorContainer } from "../dom.js";
-import { displayError, hideElement, resultCart } from "../ui/result.js";
+import { nameInput, errorContainer, errorSlot } from "../dom.js";
+import { displayError, resultCart } from "../ui/result.js";
 import { hashName } from "../color/hash.js";
 import { generateColor } from "../color/color.js";
 import { animateColor } from "../ui/color-animation.js";
+
+export function showNameColor(nameInputValue) {
+  const hash = hashName(nameInputValue);
+  const color = generateColor(hash);
+
+  resultCart(nameInputValue, color);
+  animateColor(nameInputValue, color);
+}
 
 export function validateForm(e) {
   e.preventDefault();
 
   const nameInputValue = nameInput.value.trim().toLowerCase();
 
-  hideElement(errorContainer);
+  errorSlot.classList.replace("grid-rows-[1fr]", "grid-rows-[0fr]");
+  errorContainer.replaceChildren();
 
   const result = validateName(nameInputValue);
 
@@ -40,15 +49,14 @@ export function validateForm(e) {
     return;
   }
 
-  nameInput.value = "";
-  const hash = hashName(nameInputValue);
-  const color = generateColor(hash);
+  showNameColor(nameInputValue);
 
-  resultCart(nameInputValue, color);
-  animateColor(nameInputValue, color);
+  nameInput.value = "";
+
+  return nameInputValue;
 }
 
-function validateName(name) {
+export function validateName(name) {
   if (!name) {
     return "required";
   }
