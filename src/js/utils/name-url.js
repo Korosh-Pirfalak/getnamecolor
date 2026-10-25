@@ -17,7 +17,6 @@ export function loadNameFromUrl() {
   }
 
   hideElement(errorContainer);
-  nameInput.value = name;
   showNameColor(name);
 }
 
