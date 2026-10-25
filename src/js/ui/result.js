@@ -41,6 +41,7 @@ export function displayError(title, description) {
 
   // Replace the container's contents with the new error card
   errorContainer.replaceChildren(errorCard);
+  showElement(errorContainer);
 
   // Select the warning icon that matches the current theme
   updateWarningIcon();
