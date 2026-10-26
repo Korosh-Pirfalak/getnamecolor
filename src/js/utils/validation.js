@@ -49,6 +49,7 @@ export function validateForm(e) {
     return;
   }
 
+  nameInput.blur();
   showNameColor(nameInputValue);
 
   nameInput.value = "";
