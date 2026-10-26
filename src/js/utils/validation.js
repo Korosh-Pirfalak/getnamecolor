@@ -9,7 +9,13 @@ export function showNameColor(nameInputValue) {
   const color = generateColor(hash);
 
   resultCart(nameInputValue, color);
-  animateColor(nameInputValue, color);
+  if (window.matchMedia("(max-width: 639px)").matches) {
+    setTimeout(() => {
+      animateColor(nameInputValue, color);
+    }, 100);
+  } else {
+    animateColor(nameInputValue, color);
+  }
 }
 
 export function validateForm(e) {
