@@ -1,4 +1,4 @@
-import { nameInput, errorContainer } from "../dom.js";
+import { errorContainer } from "../dom.js";
 import { validateName, showNameColor } from "./validation.js";
 import { displayError, hideElement } from "../ui/result.js";
 

@@ -348,3 +348,25 @@ body {
 .spectrum-dot:nth-child(8) {
   background-color: #ec4899;
 }
+
+html.name-result-pending #result-container {
+  display: block;
+  visibility: hidden;
+  min-height: 512px;
+}
+
+@media (max-width: 724px) {
+  html.name-result-pending #result-container {
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 639px) {
+  html.name-result-pending #result-container {
+    min-height: 735px;
+  }
+}
+
+html.name-result-pending #result-container.is-ready {
+  visibility: visible;
+}

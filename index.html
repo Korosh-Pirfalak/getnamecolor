@@ -24,6 +24,14 @@
         } catch (error) {
             document.documentElement.classList.add("dark");
         }
+        (() => {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get("name")?.trim();
+
+            if (name && /^[a-zA-Z]{3,30}$/.test(name)) {
+                document.documentElement.classList.add("name-result-pending");
+            }
+        })();
     </script>
 
     <link rel="stylesheet" href="./dist/output.css" />

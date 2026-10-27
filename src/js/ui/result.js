@@ -251,6 +251,8 @@ export function resultCart(name, color) {
     icon.src = copyIcon;
   });
 
+  resultContainer.classList.add("is-ready");
+
   const width = window.innerWidth;
 
   const offset = width < 640 ? 16 : width < 725 ? 32 : 70;
