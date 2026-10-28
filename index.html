@@ -408,10 +408,140 @@
 
     <div id="toast-container" class="pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-3 w-max"
         aria-live="polite" aria-atomic="false"></div>
+
+
+    <!-- Share Modal -->
+    <dialog id="share-modal" aria-labelledby="share-modal-title" aria-describedby="share-modal-description"
+        class="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-0 text-[var(--page-text)] shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-md">
+        <div class="relative overflow-hidden rounded-3xl">
+
+            <!-- Decorative background -->
+            <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet-500/15 blur-3xl"
+                aria-hidden="true"></div>
+
+            <div class="pointer-events-none absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-pink-500/15 blur-3xl"
+                aria-hidden="true"></div>
+
+            <!-- Modal header -->
+            <header
+                class="relative flex items-center justify-between gap-4 border-b border-[var(--page-border)] px-6 py-5">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-violet-500">
+                        NameColor
+                    </p>
+
+                    <h2 id="share-modal-title" class="mt-1 text-xl font-black">
+                        Share your color
+                    </h2>
+                </div>
+
+                <button id="close-share-modal" type="button" aria-label="Close share window"
+                    class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] text-2xl text-[var(--page-text-secondary)] transition hover:bg-[var(--page-border)] focus-visible:outline-2 focus-visible:outline-violet-500">
+                    &times;
+                </button>
+            </header>
+
+            <!-- Modal content -->
+            <div class="relative p-6">
+
+                <p id="share-modal-description" class="mb-5 text-sm leading-6 text-[var(--page-text-secondary)]">
+                    Your name, your color. Save it or share it with your friends.
+                </p>
+
+                <!-- Image preview -->
+                <div id="share-image-container"
+                    class="flex min-h-64 items-center justify-center overflow-hidden rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-4">
+                    <!-- Visible before the image is generated -->
+                    <div id="share-preview-placeholder" class="text-center">
+                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-violet-600 via-fuchsia-500 to-pink-500 text-2xl text-white shadow-lg"
+                            aria-hidden="true">
+                            ✦
+                        </div>
+
+                        <p class="mt-4 font-bold">
+                            Your color card
+                        </p>
+
+                        <p class="mt-1 text-sm text-[var(--page-text-muted)]">
+                            Your share image will appear here
+                        </p>
+                    </div>
+
+                    <!-- Generated PNG preview -->
+                    <img id="share-image-preview" alt="Preview of your NameColor share card"
+                        class="hidden max-h-80 w-auto max-w-full rounded-xl object-contain shadow-lg" />
+                </div>
+
+                <!-- Primary actions -->
+                <div class="mt-5 grid grid-cols-2 gap-3">
+
+                    <button id="modal-download-image" type="button"
+                        class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--page-text)] px-3 text-sm font-bold text-[var(--page-surface)] transition hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-violet-500">
+                        <span aria-hidden="true">↓</span>
+                        Download image
+                    </button>
+
+                    <button id="modal-copy-link" type="button"
+                        class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)] px-3 text-sm font-semibold transition hover:bg-[var(--page-surface-soft)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-violet-500">
+                        <span aria-hidden="true">↗</span>
+                        Copy link
+                    </button>
+
+                </div>
+
+                <!-- Social sharing -->
+                <section class="mt-7" aria-label="Social sharing options">
+
+                    <p class="mb-3 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]">
+                        Share with
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-3">
+
+                        <!-- WhatsApp -->
+                        <button id="share-whatsapp" type="button"
+                            class="flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-violet-500">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-lg font-black text-emerald-500"
+                                aria-hidden="true">
+                                W
+                            </span>
+                            <span>WhatsApp</span>
+                        </button>
+
+                        <!-- Telegram -->
+                        <button id="share-telegram" type="button"
+                            class="flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-violet-500">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-lg font-black text-sky-500"
+                                aria-hidden="true">
+                                T
+                            </span>
+                            <span>Telegram</span>
+                        </button>
+
+                        <!-- Native share menu -->
+                        <button id="share-more" type="button"
+                            class="flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-violet-500">
+                            <span
+                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-lg font-black text-violet-500"
+                                aria-hidden="true">
+                                ···
+                            </span>
+                            <span>More</span>
+                        </button>
+
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </dialog>
+
+
     <!-- =======================================================
          JAVASCRIPT
          ======================================================= -->
-
     <script src="./src/js/main.js" type="module"></script>
 </body>
 
