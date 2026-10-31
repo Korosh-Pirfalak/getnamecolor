@@ -1,3 +1,5 @@
+import linkIconBlack from "../../assets/icons/link-black.svg";
+
 export async function createShareCard(name, color) {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -7,6 +9,15 @@ export async function createShareCard(name, color) {
 
   canvas.width = width;
   canvas.height = height;
+
+  // Load link icon.
+  const icon = new Image();
+  icon.src = linkIconBlack;
+
+  await new Promise((resolve, reject) => {
+    icon.onload = resolve;
+    icon.onerror = reject;
+  });
 
   const hex = color.hex;
 
@@ -133,13 +144,45 @@ export async function createShareCard(name, color) {
   const cardHeight = 1020;
   const radius = 58;
 
-  // Neon glow behind the card.
+  // Main card shadows and glow.
+
+  // 1. Depth shadow.
   ctx.save();
 
   roundedRect(cardX, cardY, cardWidth, cardHeight, radius);
 
-  ctx.shadowColor = "#373BFF";
-  ctx.shadowBlur = 55;
+  ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+  ctx.shadowBlur = 25;
+  ctx.shadowOffsetY = 14;
+
+  ctx.fillStyle = "#000000";
+  ctx.fill();
+
+  ctx.restore();
+
+  // 2. Inner colored glow.
+  ctx.save();
+
+  roundedRect(cardX, cardY, cardWidth, cardHeight, radius);
+
+  ctx.shadowColor = hex;
+  ctx.shadowBlur = 23;
+  ctx.globalAlpha = 0.23;
+
+  ctx.fillStyle = hex;
+  ctx.fill();
+
+  ctx.restore();
+
+  // 3. Outer ambient glow.
+  ctx.save();
+
+  roundedRect(cardX, cardY, cardWidth, cardHeight, radius);
+
+  ctx.shadowColor = hex;
+  ctx.shadowBlur = 65;
+  ctx.globalAlpha = 0.08;
+
   ctx.fillStyle = hex;
   ctx.fill();
 
@@ -150,7 +193,7 @@ export async function createShareCard(name, color) {
   ctx.fillStyle = hex;
   ctx.fill();
 
-  // Neon border.
+  // Dynamic neon border.
   const borderGradient = ctx.createLinearGradient(
     cardX,
     cardY,
@@ -158,17 +201,16 @@ export async function createShareCard(name, color) {
     cardY + cardHeight,
   );
 
-  borderGradient.addColorStop(0, "#F05BFF");
-  borderGradient.addColorStop(0.35, "#287BFF");
-  borderGradient.addColorStop(0.65, "#16D9FF");
-  borderGradient.addColorStop(1, "#A43BFF");
+  borderGradient.addColorStop(0, hex);
+  borderGradient.addColorStop(0.5, "#FFFFFF");
+  borderGradient.addColorStop(1, hex);
 
   ctx.save();
 
   roundedRect(cardX, cardY, cardWidth, cardHeight, radius);
   ctx.strokeStyle = borderGradient;
   ctx.lineWidth = 5;
-  ctx.shadowColor = "#28AFFF";
+  ctx.shadowColor = hex;
   ctx.shadowBlur = 24;
   ctx.stroke();
 
@@ -189,12 +231,12 @@ export async function createShareCard(name, color) {
   const headingLeft = width / 2 - headingWidth / 2;
   const headingRight = width / 2 + headingWidth / 2;
 
-  spacedText(heading, width / 2, 275, headingSpacing, "#FFFFFF");
+  spacedText(heading, width / 2, 275, headingSpacing, textColor);
 
   // Symmetrical decorative lines.
   const lineGradient = ctx.createLinearGradient(280, 0, 800, 0);
-  lineGradient.addColorStop(0, "#B34BFF");
-  lineGradient.addColorStop(1, "#19CFFF");
+  lineGradient.addColorStop(1, getDynamicColor(hex));
+  lineGradient.addColorStop(1, getDynamicColor(hex));
 
   const lineGap = 26;
   const lineLength = 42;
@@ -207,8 +249,8 @@ export async function createShareCard(name, color) {
   ctx.beginPath();
 
   // Left line.
-  ctx.moveTo(headingLeft - lineGap - lineLength + 28, lineY);
-  ctx.lineTo(headingLeft - lineGap - 57, lineY);
+  ctx.moveTo(headingLeft - lineGap - lineLength + 30, lineY);
+  ctx.lineTo(headingLeft - lineGap - 52, lineY);
 
   // Right line.
   ctx.moveTo(headingRight + lineGap, lineY);
@@ -303,7 +345,7 @@ export async function createShareCard(name, color) {
   ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", Arial, sans-serif`;
   ctx.fillStyle = textColor;
 
-  ctx.shadowColor = "rgba(2, 6, 23, 0.3)";
+  ctx.shadowColor = "rgba(2, 6, 21, 0.3)";
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 7;
 
@@ -319,20 +361,13 @@ export async function createShareCard(name, color) {
   const pillWidth = 290;
   const pillHeight = 82;
 
-  const pillGradient = ctx.createLinearGradient(
-    pillX,
-    pillY,
-    pillX + pillWidth,
-    pillY + pillHeight,
-  );
-
-  pillGradient.addColorStop(0, "rgba(140, 40, 255, 0.28)");
-  pillGradient.addColorStop(1, "rgba(20, 160, 255, 0.28)");
-
+  // Pill background.
   roundedRect(pillX, pillY, pillWidth, pillHeight, 42);
-  ctx.fillStyle = pillGradient;
+
+  ctx.fillStyle = getDynamicColor(hex);
   ctx.fill();
 
+  // Dynamic border.
   const pillBorder = ctx.createLinearGradient(
     pillX,
     pillY,
@@ -340,14 +375,17 @@ export async function createShareCard(name, color) {
     pillY,
   );
 
-  pillBorder.addColorStop(0, "#D75BFF");
-  pillBorder.addColorStop(1, "#38BDF8");
+  pillBorder.addColorStop(0, hex);
+  pillBorder.addColorStop(0.5, "#FFFFFF");
+  pillBorder.addColorStop(1, hex);
 
   roundedRect(pillX, pillY, pillWidth, pillHeight, 42);
+
   ctx.strokeStyle = pillBorder;
   ctx.lineWidth = 3;
   ctx.stroke();
 
+  // HEX text.
   ctx.font = '700 38px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillStyle = textColor;
   ctx.textAlign = "center";
@@ -385,59 +423,75 @@ export async function createShareCard(name, color) {
   const urlWidth = 410;
   const urlHeight = 72;
 
-  const urlGradient = ctx.createLinearGradient(
-    urlX,
-    urlY,
-    urlX + urlWidth,
-    urlY,
-  );
-
-  urlGradient.addColorStop(0, "rgba(50, 20, 180, 0.25)");
-  urlGradient.addColorStop(1, "rgba(0, 130, 255, 0.25)");
-
+  // Pill background.
   roundedRect(urlX, urlY, urlWidth, urlHeight, 38);
-  ctx.fillStyle = urlGradient;
+
+  ctx.fillStyle = getDynamicColor(hex);
   ctx.fill();
 
+  // Dynamic border.
   const urlBorder = ctx.createLinearGradient(urlX, urlY, urlX + urlWidth, urlY);
 
-  urlBorder.addColorStop(0, "#682BFF");
-  urlBorder.addColorStop(1, "#00AFFF");
+  urlBorder.addColorStop(0, hex);
+  urlBorder.addColorStop(0.5, "#FFFFFF");
+  urlBorder.addColorStop(1, hex);
 
   roundedRect(urlX, urlY, urlWidth, urlHeight, 38);
+
   ctx.strokeStyle = urlBorder;
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
-  // Link icon.
+  // Website link group.
   ctx.save();
-  ctx.translate(385, 961);
-  ctx.rotate(-Math.PI / 4);
 
-  ctx.strokeStyle = textColor;
-  ctx.lineWidth = 4;
-  ctx.lineCap = "round";
+  const websiteText = "https://nameColor.com";
+  const iconWidth = 30;
+  const gap = 15;
+  const dividerWidth = 2;
 
-  ctx.beginPath();
-  ctx.roundRect(-13, -7, 25, 14, 7);
-  ctx.stroke();
+  ctx.font = '600 25px "Plus Jakarta Sans", Arial, sans-serif';
 
-  ctx.beginPath();
-  ctx.moveTo(-2, 0);
-  ctx.lineTo(13, 0);
-  ctx.stroke();
+  const textWidth = ctx.measureText(websiteText).width;
+
+  const groupWidth = iconWidth + gap + dividerWidth + gap + textWidth;
+
+  const startX = (width - groupWidth) / 2;
+
+  const iconCenterX = startX + iconWidth / 2;
+  const dividerX = startX + iconWidth + gap + dividerWidth / 2;
+  const textX = dividerX + dividerWidth / 2 + gap;
+
+  // Link icon.
+  const iconSize = 28;
+
+  ctx.save();
+
+  ctx.filter =
+    textColor === "#FFFFFF" ? "brightness(0) invert(1)" : "brightness(0)";
+
+  ctx.drawImage(
+    icon,
+    iconCenterX - iconSize / 2,
+    urlY + (urlHeight - iconSize) / 2,
+    iconSize,
+    iconSize,
+  );
 
   ctx.restore();
 
-  // URL divider.
+  // Divider.
   ctx.fillStyle = "rgba(255,255,255,0.2)";
-  ctx.fillRect(410, 945, 2, 32);
+  ctx.fillRect(dividerX - 1, urlY + 20, 2, 32);
 
   // Website text.
-  ctx.font = '600 25px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
   ctx.fillStyle = textColor;
-  ctx.textAlign = "center";
-  ctx.fillText("https://nameColor.com", 580, 970);
+
+  ctx.fillText(websiteText, textX, urlY + urlHeight / 2);
+
+  ctx.restore();
 
   // Brand name.
   ctx.font = '400 27px "Plus Jakarta Sans", Arial, sans-serif';
@@ -466,4 +520,14 @@ export async function createShareCard(name, color) {
       }
     }, "image/png");
   });
+}
+
+function getDynamicColor(hex) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+
+  const mix = (value) => Math.round(value * 0.65 + 110 * 0.35);
+
+  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
 }
