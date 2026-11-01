@@ -22,3 +22,14 @@ export const errorSlot = document.getElementById("error-slot");
 export const toastContainer = document.querySelector("#toast-container");
 
 export const dots = document.querySelectorAll(".color-spectrum .spectrum-dot");
+
+export const shareModal = document.querySelector("#share-modal");
+export const closeShareButton = document.querySelector("#close-share-modal");
+export const shareImagePreview = document.querySelector("#share-image-preview");
+export const sharePreviewPlaceholder = document.querySelector(
+  "#share-preview-placeholder",
+);
+export const downloadImageButton = document.querySelector(
+  "#modal-download-image",
+);
+export const copyLinkButton = document.querySelector("#modal-copy-link");

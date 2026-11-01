@@ -14,20 +14,22 @@ const TOAST_DURATION = 3000;
 const EXIT_DURATION = 350;
 
 export function showToast(message, type = "success") {
-  // If an identical toast already exists, animate it again instead of creating a duplicate
-  const existingToast = [...toastContainer.children].find(
+  // Use the modal container when the modal is open
+  const activeToastContainer =
+    document.querySelector("#share-modal[open] #modal-toast-container") ||
+    toastContainer;
+
+  // Find an identical toast in the active container
+  const existingToast = [...activeToastContainer.children].find(
     (item) => item.dataset.message === message && item.dataset.type === type,
   );
 
   if (existingToast) {
-    // Clear previous timers so the toast stays visible for the full duration again
     clearTimeout(existingToast.dismissTimer);
     clearTimeout(existingToast.removeTimer);
 
-    // Remove exit animation classes in case the toast is already disappearing
     existingToast.classList.remove("opacity-0", "translate-x-3");
 
-    // Briefly scale the toast to draw attention to the existing notification
     existingToast.animate(
       [
         { transform: "scale(1)" },
@@ -40,19 +42,16 @@ export function showToast(message, type = "success") {
       },
     );
 
-    // Restart the dismissal timer
     existingToast.dismissTimer = setTimeout(() => {
       dismissToast(existingToast);
     }, TOAST_DURATION);
 
-    // Stop here to avoid creating a duplicate toast
     return;
   }
 
   const isSuccess = type === "success";
   const toast = document.createElement("div");
 
-  // Set the toast's layout, appearance, and type-specific colors
   toast.className = [
     "pointer-events-auto",
     "grid",
@@ -73,17 +72,12 @@ export function showToast(message, type = "success") {
       : "border-rose-200 bg-white text-rose-700 dark:border-rose-400/20 dark:bg-gray-900 dark:text-rose-400",
   ].join(" ");
 
-  // Store the message and type so identical toasts can be detected later
   toast.dataset.message = message;
   toast.dataset.type = type;
 
-  // Use an appropriate accessibility role for the notification
   toast.setAttribute("role", isSuccess ? "status" : "alert");
 
-  // Create the toast icon
   const icon = document.createElement("img");
-
-  // Check the current theme to choose the correct icon variant
   const isDark = root.classList.contains("dark");
 
   if (isSuccess) {
@@ -92,29 +86,25 @@ export function showToast(message, type = "success") {
     icon.src = isDark ? warningDarkIcon : warningIcon;
   }
 
-  // Mark the icon so its source can be updated when the theme changes
   icon.dataset.toastIcon = "true";
   icon.dataset.type = type;
   icon.alt = "";
   icon.className = "h-6 w-6 object-contain";
 
-  // Create the text element and safely insert the message as text
   const text = document.createElement("p");
   text.className = "min-w-0 font-bold w-max";
   text.textContent = message;
 
-  // Add the icon and message to the toast
   toast.append(icon, text);
 
-  // Remove the oldest toast if the maximum number has already been reached
-  while (toastContainer.children.length >= MAX_TOASTS) {
-    removeToastImmediately(toastContainer.firstElementChild);
+  // Remove the oldest toast when the limit is reached
+  while (activeToastContainer.children.length >= MAX_TOASTS) {
+    removeToastImmediately(activeToastContainer.firstElementChild);
   }
 
-  // Add the new toast to the container
-  toastContainer.append(toast);
+  // Add the toast to the active container
+  activeToastContainer.append(toast);
 
-  // Schedule the toast to start disappearing after the specified duration
   toast.dismissTimer = setTimeout(() => {
     dismissToast(toast);
   }, TOAST_DURATION);
@@ -152,11 +142,9 @@ function removeToastImmediately(toast) {
 }
 
 export function updateToastIcons() {
-  // Check the current theme
   const isDark = root.classList.contains("dark");
 
-  // Find all toast icons and update them to match the current theme
-  toastContainer.querySelectorAll("img[data-toast-icon]").forEach((icon) => {
+  document.querySelectorAll("img[data-toast-icon]").forEach((icon) => {
     const isSuccess = icon.dataset.type === "success";
 
     icon.src = isSuccess
