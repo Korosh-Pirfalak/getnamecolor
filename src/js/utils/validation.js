@@ -21,7 +21,10 @@ export function showNameColor(nameInputValue) {
 export function validateForm(e) {
   e.preventDefault();
 
-  const nameInputValue = nameInput.value.trim().toLowerCase();
+  const nameInputValue = nameInput.value
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
 
   errorSlot.classList.replace("grid-rows-[1fr]", "grid-rows-[0fr]");
   errorContainer.replaceChildren();
@@ -49,7 +52,7 @@ export function validateForm(e) {
   if (result === "invalid-characters") {
     displayError(
       "Invalid characters",
-      "Please use English letters only, without spaces or special characters.",
+      "Please use English letters and spaces only.",
     );
     nameInput.focus();
     return;
@@ -68,11 +71,11 @@ export function validateName(name) {
     return "required";
   }
 
-  if (name.length < 3) {
+  if (name.replace(/\s/g, "").length < 3) {
     return "too-short";
   }
 
-  if (!/^[a-zA-Z]+$/.test(name)) {
+  if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(name)) {
     return "invalid-characters";
   }
 

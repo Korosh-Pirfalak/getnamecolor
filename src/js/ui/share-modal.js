@@ -2,7 +2,6 @@ import {
   shareModal,
   closeShareButton,
   shareImagePreview,
-  sharePreviewPlaceholder,
   downloadImageButton,
   copyLinkButton,
 } from "../dom.js";
@@ -87,7 +86,9 @@ export async function openShareModal() {
     shareImagePreview.src = previewUrl;
     shareImagePreview.classList.remove("hidden");
 
-    sharePreviewPlaceholder?.classList.add("hidden");
+    if (downloadImageButton) {
+      downloadImageButton.disabled = false;
+    }
   } catch (error) {
     if (requestId !== previewRequestId) return;
 
@@ -107,5 +108,7 @@ function clearPreview() {
   shareImagePreview?.removeAttribute("src");
   shareImagePreview?.classList.add("hidden");
 
-  sharePreviewPlaceholder?.classList.remove("hidden");
+  if (downloadImageButton) {
+    downloadImageButton.disabled = true;
+  }
 }

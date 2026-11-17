@@ -61,10 +61,15 @@ function showElement(element) {
 }
 
 let colorGridObserver;
+let currentResult = null;
 
 export function resultCart(name, color) {
+  resultContainer.dataset.shareName = name;
+  resultContainer.dataset.shareColor = color.hex;
   // Make the result container visible
   showElement(resultContainer);
+
+  currentResult = { name, color };
 
   // Build the result card's HTML structure
   resultContainer.innerHTML = `
@@ -192,6 +197,15 @@ export function resultCart(name, color) {
             </span>
           </button>
         </div>
+        <div class="mt-6">
+          <button
+            id="share-color"
+            type="button"
+            class="inline-flex h-12 w-full flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--page-text)] px-5 text-sm font-bold text-[var(--page-surface)] transition hover:opacity-90"
+          >
+            <span>Share my color</span>
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -227,13 +241,13 @@ export function resultCart(name, color) {
   });
 
   // Set the copy value for each format card
-  resultContainer.querySelector('[data-copy-format="hex"]').dataset.copyValue =
+  resultContainer.querySelector("[data-copy-format='hex']").dataset.copyValue =
     hex;
 
-  resultContainer.querySelector('[data-copy-format="rgb"]').dataset.copyValue =
+  resultContainer.querySelector("[data-copy-format='rgb']").dataset.copyValue =
     rgbCopy;
 
-  resultContainer.querySelector('[data-copy-format="hsl"]').dataset.copyValue =
+  resultContainer.querySelector("[data-copy-format='hsl']").dataset.copyValue =
     hslCopy;
 
   // Display RGB and HSL values
@@ -264,8 +278,8 @@ export function resultCart(name, color) {
 }
 
 function observeColorGridLayout() {
-  const grid = document.querySelector("#color-values-grid");
-  const hexCard = grid?.querySelector('[data-copy-format="hex"]');
+  const grid = resultContainer.querySelector("#color-values-grid");
+  const hexCard = grid?.querySelector("[data-copy-format='hex']");
 
   if (!grid || !hexCard) return;
 
@@ -292,4 +306,8 @@ export function updateWarningIcon() {
 
   // Switch the icon to match the current theme
   icon.src = root.classList.contains("dark") ? warningDarkIcon : warningIcon;
+}
+
+export function getCurrentResult() {
+  return currentResult;
 }

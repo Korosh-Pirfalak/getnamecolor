@@ -1,8 +1,8 @@
 import linkIconBlack from "../../assets/icons/link-black.svg";
 
 export async function createShareCard(name, color) {
+  await document.fonts.ready;
   const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
 
   const width = 1080;
   const height = 1350;
@@ -10,14 +10,23 @@ export async function createShareCard(name, color) {
   canvas.width = width;
   canvas.height = height;
 
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) {
+    throw new Error("Could not initialize canvas context.");
+  }
+
   // Load link icon.
   const icon = new Image();
-  icon.src = linkIconBlack;
 
-  await new Promise((resolve, reject) => {
+  const iconPromise = new Promise((resolve, reject) => {
     icon.onload = resolve;
     icon.onerror = reject;
   });
+
+  icon.src = linkIconBlack;
+
+  await iconPromise;
 
   const hex = color.hex;
 
@@ -222,7 +231,7 @@ export async function createShareCard(name, color) {
 
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.font = '700 27px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = "700 27px 'Plus Jakarta Sans', Arial, sans-serif";
 
   const headingWidth =
     [...heading].reduce((sum, char) => sum + ctx.measureText(char).width, 0) +
@@ -235,7 +244,7 @@ export async function createShareCard(name, color) {
 
   // Symmetrical decorative lines.
   const lineGradient = ctx.createLinearGradient(280, 0, 800, 0);
-  lineGradient.addColorStop(1, getDynamicColor(hex));
+  lineGradient.addColorStop(0, getDynamicColor(hex));
   lineGradient.addColorStop(1, getDynamicColor(hex));
 
   const lineGap = 26;
@@ -386,7 +395,7 @@ export async function createShareCard(name, color) {
   ctx.stroke();
 
   // HEX text.
-  ctx.font = '700 38px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = "700 38px 'Plus Jakarta Sans', Arial, sans-serif";
   ctx.fillStyle = textColor;
   ctx.textAlign = "center";
   ctx.fillText(hex.toUpperCase(), width / 2, 710);
@@ -397,7 +406,7 @@ export async function createShareCard(name, color) {
   ctx.textAlign = "center";
   ctx.fillStyle = textColor;
 
-  ctx.font = '700 38px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = "700 38px 'Plus Jakarta Sans', Arial, sans-serif";
   ctx.fillText("What color is your name?", width / 2, 835);
 
   // Social sharing CTA.
@@ -450,7 +459,7 @@ export async function createShareCard(name, color) {
   const gap = 15;
   const dividerWidth = 2;
 
-  ctx.font = '600 25px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = "600 25px 'Plus Jakarta Sans', Arial, sans-serif";
 
   const textWidth = ctx.measureText(websiteText).width;
 
@@ -494,17 +503,17 @@ export async function createShareCard(name, color) {
   ctx.restore();
 
   // Brand name.
-  ctx.font = '400 27px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = "400 27px 'Plus Jakarta Sans', Arial, sans-serif";
   ctx.fillStyle = textColor;
   ctx.textAlign = "center";
 
   ctx.fillText("NAME", 490, 1085);
 
-  ctx.font = '700 27px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = "700 27px 'Plus Jakarta Sans', Arial, sans-serif";
   ctx.fillText("COLOR", 590, 1085);
 
   // Brand tagline.
-  ctx.font = '600 14px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = "600 14px 'Plus Jakarta Sans', Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.fillStyle = textColor;
 

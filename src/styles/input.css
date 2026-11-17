@@ -366,6 +366,11 @@ html.name-result-pending #result-container {
     min-height: 735px;
   }
 }
+@media (max-width: 280px) {
+  html.name-result-pending #result-container {
+    min-height: 745px;
+  }
+}
 
 html.name-result-pending #result-container.is-ready {
   visibility: visible;
