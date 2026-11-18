@@ -240,6 +240,8 @@ export function resultCart(name, color) {
     element.textContent = hex;
   });
 
+  resultContainer.querySelector("#result-hex").dataset.copyValue = hex;
+
   // Set the copy value for each format card
   resultContainer.querySelector("[data-copy-format='hex']").dataset.copyValue =
     hex;
