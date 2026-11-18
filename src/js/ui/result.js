@@ -129,7 +129,7 @@ export function resultCart(name, color) {
         <!-- Display the color values in different formats -->
         <div
         id="color-values-grid"
-        class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3"
+        class="mt-7 grid grid-cols-2 gap-3"
         >
           <!-- HEX -->
           <button
@@ -137,7 +137,7 @@ export function resultCart(name, color) {
             data-copy-format="hex"
             data-copy-value=""
             aria-label="Copy HEX color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-2"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HEX</span>
@@ -159,7 +159,7 @@ export function resultCart(name, color) {
             data-copy-format="rgb"
             data-copy-value=""
             aria-label="Copy RGB color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">RGB</span>
@@ -181,7 +181,7 @@ export function resultCart(name, color) {
             data-copy-format="hsl"
             data-copy-value=""
             aria-label="Copy HSL color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HSL</span>
@@ -279,22 +279,10 @@ export function resultCart(name, color) {
 
 function observeColorGridLayout() {
   const grid = resultContainer.querySelector("#color-values-grid");
-  const hexCard = grid?.querySelector("[data-copy-format='hex']");
 
-  if (!grid || !hexCard) return;
+  if (!grid) return;
 
   colorGridObserver?.disconnect();
-
-  colorGridObserver = new ResizeObserver(([entry]) => {
-    const isCompact = entry.contentRect.width < 595;
-
-    grid.classList.toggle("sm:grid-cols-2", isCompact);
-    grid.classList.toggle("sm:grid-cols-3", !isCompact);
-
-    hexCard.classList.toggle("sm:col-span-2", isCompact);
-  });
-
-  colorGridObserver.observe(grid);
 }
 
 export function updateWarningIcon() {
