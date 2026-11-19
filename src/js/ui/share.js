@@ -1,5 +1,3 @@
-import { createShareCard } from "./share-card.js";
-
 function createShareFileName(name) {
   return `namecolor-${name.trim().toLowerCase()}.png`;
 }
@@ -21,34 +19,27 @@ export function downloadBlob(blob, name) {
   }
 }
 
-export async function downloadShareCard(name, color) {
-  const blob = await createShareCard(name, color);
-  downloadBlob(blob, name);
-}
-
-export async function shareColor(name, color) {
-  if (!navigator.share) {
-    return "unsupported";
+export function shareColor(name, blob) {
+  if (!navigator.share || !navigator.canShare || !blob) {
+    return null;
   }
-
-  const blob = await createShareCard(name, color);
 
   const file = new File([blob], createShareFileName(name), {
     type: "image/png",
   });
 
-  if (!navigator.canShare?.({ files: [file] })) {
-    return "unsupported";
-  }
-
   const shareData = {
     title: `${name}'s NameColor`,
-    text: "Just discovered my name color 🎨 What color is your name?",
+    text: `Just discovered my name color 🎨
+
+What color is your name?`,
     url: window.location.href,
     files: [file],
   };
 
-  await navigator.share(shareData);
+  if (!navigator.canShare({ files: [file] })) {
+    return null;
+  }
 
-  return "shared";
+  return navigator.share(shareData).then(() => "shared");
 }
