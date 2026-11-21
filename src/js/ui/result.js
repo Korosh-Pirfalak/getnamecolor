@@ -60,7 +60,6 @@ function showElement(element) {
   element.classList.remove("hidden");
 }
 
-let colorGridObserver;
 let currentResult = null;
 
 export function resultCart(name, color) {
@@ -129,7 +128,7 @@ export function resultCart(name, color) {
         <!-- Display the color values in different formats -->
         <div
         id="color-values-grid"
-        class="mt-7 grid grid-cols-2 gap-3"
+        class="mt-5 grid grid-cols-1 gap-2 sm:mt-7 sm:grid-cols-2 sm:gap-3"
         >
           <!-- HEX -->
           <button
@@ -137,7 +136,7 @@ export function resultCart(name, color) {
             data-copy-format="hex"
             data-copy-value=""
             aria-label="Copy HEX color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-2"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-3 sm:p-4col-span-1 sm:col-span-2"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HEX</span>
@@ -159,7 +158,7 @@ export function resultCart(name, color) {
             data-copy-format="rgb"
             data-copy-value=""
             aria-label="Copy RGB color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">RGB</span>
@@ -181,7 +180,7 @@ export function resultCart(name, color) {
             data-copy-format="hsl"
             data-copy-value=""
             aria-label="Copy HSL color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HSL</span>
@@ -278,6 +277,8 @@ export function resultCart(name, color) {
 
   smoothScrollTo(targetY);
 }
+
+let colorGridObserver;
 
 function observeColorGridLayout() {
   const grid = resultContainer.querySelector("#color-values-grid");
