@@ -4,9 +4,6 @@ import {
   shareImagePreview,
   downloadImageButton,
   copyLinkButton,
-  shareInstagramButton,
-  shareXButton,
-  shareTelegramButton,
   shareMoreButton,
 } from "../dom.js";
 
@@ -16,48 +13,25 @@ import { copyText } from "../utils/clipboard.js";
 import { showToast } from "./toast.js";
 import { downloadBlob, shareColor } from "./share.js";
 
-async function copyShareLink() {
-  try {
-    await copyText(window.location.href);
-    showToast("Image downloaded and link copied!");
-  } catch {
-    showToast("Image downloaded. Copy the link manually.");
-  }
-}
-
-function handleShareFallback(platform, name) {
-  downloadBlob(previewBlob, name);
-
-  const url = window.location.href;
-
+async function copyShareMessage() {
   const message =
     "Your name has a color. 🎨\n\n" +
     "I just discovered mine with NameColor!\n\n" +
     "Find yours 👇";
 
-  const encodedMessage = encodeURIComponent(`${message}\n${url}`);
-  const encodedUrl = encodeURIComponent(url);
+  const text = `${message}\n${window.location.href}`;
 
-  const shareUrls = {
-    telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(message)}`,
-    x: `https://twitter.com/intent/tweet?text=${encodedMessage}`,
-  };
-
-  if (platform === "telegram" || platform === "x") {
-    window.open(shareUrls[platform], "_blank", "noopener,noreferrer");
-    showToast("Image downloaded. Attach it to your post!");
-    return;
+  try {
+    await copyText(text);
+    showToast("Image downloaded and message copied!");
+  } catch {
+    showToast("Image downloaded. Could not copy the message.", "error");
   }
+}
 
-  if (platform === "instagram") {
-    window.open("https://www.instagram.com/", "_blank");
-
-    copyShareLink();
-
-    return;
-  }
-
-  copyShareLink();
+function handleShareFallback(name) {
+  downloadBlob(previewBlob, name);
+  copyShareMessage();
 }
 
 let previewUrl = null;
@@ -105,38 +79,29 @@ export function initShareModal() {
     }
   });
 
-  const shareButtons = [
-    { button: shareInstagramButton, platform: "instagram" },
-    { button: shareXButton, platform: "x" },
-    { button: shareTelegramButton, platform: "telegram" },
-    { button: shareMoreButton, platform: "more" },
-  ];
+  shareMoreButton?.addEventListener("click", () => {
+    const currentResult = getCurrentResult();
 
-  shareButtons.forEach(({ button, platform }) => {
-    button?.addEventListener("click", () => {
-      const currentResult = getCurrentResult();
+    if (!currentResult || !previewBlob) {
+      showToast("Share image is not ready.", "error");
+      return;
+    }
 
-      if (!currentResult || !previewBlob) {
-        showToast("Share image is not ready.", "error");
-        return;
-      }
+    const result = shareColor(currentResult.name, previewBlob);
 
-      const result = shareColor(currentResult.name, previewBlob);
+    if (!result) {
+      handleShareFallback(currentResult.name);
+      return;
+    }
 
-      if (!result) {
-        handleShareFallback(platform, currentResult.name);
-        return;
-      }
+    result
+      .then(() => showToast("Shared successfully!"))
+      .catch((error) => {
+        if (error.name === "AbortError") return;
 
-      result
-        .then(() => showToast("Shared successfully!"))
-        .catch((error) => {
-          if (error.name === "AbortError") return;
-
-          console.error("Could not share:", error);
-          showToast("Could not share the image.", "error");
-        });
-    });
+        console.error("Could not share:", error);
+        handleShareFallback(currentResult.name);
+      });
   });
 }
 

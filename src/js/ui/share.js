@@ -29,10 +29,13 @@ export function shareColor(name, blob) {
   });
 
   const shareData = {
-    title: `${name}'s NameColor`,
-    text: `Just discovered my name color 🎨
+    title: `
+    ${name}'s NameColor`,
+    text: `Your name has a color. 🎨
 
-What color is your name?`,
+    I just discovered mine with NameColor!
+
+    Find yours 👇`,
     url: window.location.href,
     files: [file],
   };

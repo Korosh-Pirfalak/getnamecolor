@@ -636,70 +636,19 @@
           </div>
 
           <!-- Social sharing -->
-          <section class="mt-4 sm:mt-5" aria-label="Social sharing options">
-            <p
-              class="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--page-text-muted)]"
+          <section class="mt-4 sm:mt-5" aria-label="Share options">
+            <button
+              id="share-more"
+              type="button"
+              class="group flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-violet-700 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-violet-500"
             >
-              Share with
-            </p>
-
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2">
-              <!-- Instagram -->
-              <button
-                id="share-instagram"
-                type="button"
-                class="group flex min-h-[88px] min-w-0 cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-2 py-3 text-[10px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-500 hover:bg-pink-500/10 hover:shadow-lg hover:shadow-pink-500/20 focus-visible:outline-2 focus-visible:outline-pink-500 sm:min-h-[96px] sm:text-xs"
-              >
-                <img
-                  src="./src/assets/icons/instagram.svg"
-                  alt=""
-                  class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-6 sm:w-6 dark:brightness-0 dark:invert"
-                />
-                <span>Instagram</span>
-              </button>
-
-              <!-- X -->
-              <button
-                id="share-x"
-                type="button"
-                class="group flex min-h-[88px] min-w-0 cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-2 py-3 text-[10px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black/10 hover:shadow-lg hover:shadow-black/20 focus-visible:outline-2 focus-visible:outline-black sm:min-h-[96px] sm:text-xs dark:hover:border-white dark:hover:bg-white/10 dark:hover:shadow-white/10 dark:focus-visible:outline-white"
-              >
-                <img
-                  src="./src/assets/icons/twitter-x.svg"
-                  alt=""
-                  class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-6 sm:w-6 dark:brightness-0 dark:invert"
-                />
-                <span>X</span>
-              </button>
-
-              <!-- Telegram -->
-              <button
-                id="share-telegram"
-                type="button"
-                class="group flex min-h-[88px] min-w-0 cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-2 py-3 text-[10px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-500 hover:bg-sky-500/10 hover:shadow-lg hover:shadow-sky-500/20 focus-visible:outline-2 focus-visible:outline-sky-500 sm:min-h-[96px] sm:text-xs"
-              >
-                <img
-                  src="./src/assets/icons/telegram.svg"
-                  alt=""
-                  class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-6 sm:w-6 dark:brightness-0 dark:invert"
-                />
-                <span>Telegram</span>
-              </button>
-
-              <!-- More -->
-              <button
-                id="share-more"
-                type="button"
-                class="group flex min-h-[88px] min-w-0 cursor-pointer flex-col items-center justify-center gap-4 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-2 py-3 text-[10px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-500 hover:bg-violet-500/10 hover:shadow-lg hover:shadow-violet-500/20 focus-visible:outline-2 focus-visible:outline-violet-500 sm:min-h-[96px] sm:text-xs"
-              >
-                <img
-                  src="./src/assets/icons/more.svg"
-                  alt=""
-                  class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-6 sm:w-6 dark:brightness-0 dark:invert"
-                />
-                <span>More</span>
-              </button>
-            </div>
+              <img
+                src="./src/assets/icons/share.svg"
+                alt=""
+                class="h-5 w-5 object-contain brightness-0 invert transition-transform duration-200 group-hover:scale-110"
+              />
+              <span>Share with apps</span>
+            </button>
           </section>
         </div>
       </div>
@@ -707,7 +656,7 @@
       <!-- Modal toast container -->
       <div
         id="modal-toast-container"
-        class="pointer-events-none fixed bottom-5 right-5 z-[100] flex w-max max-w-sm flex-col gap-3"
+        class="pointer-events-none fixed bottom-5 left-1/2 z-100 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 flex-col gap-3 sm:left-auto sm:right-5 sm:w-max sm:translate-x-0"
         aria-live="polite"
         aria-atomic="false"
       ></div>

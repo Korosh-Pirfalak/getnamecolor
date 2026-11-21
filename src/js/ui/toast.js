@@ -92,7 +92,7 @@ export function showToast(message, type = "success") {
   icon.className = "h-6 w-6 object-contain";
 
   const text = document.createElement("p");
-  text.className = "min-w-0 font-bold w-max";
+  text.className = "min-w-0 w-full break-words font-bold";
   text.textContent = message;
 
   toast.append(icon, text);

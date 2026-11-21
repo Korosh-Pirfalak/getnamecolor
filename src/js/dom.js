@@ -24,7 +24,4 @@ export const downloadImageButton = document.querySelector(
 );
 export const copyLinkButton = document.querySelector("#modal-copy-link");
 
-export const shareInstagramButton = document.querySelector("#share-instagram");
-export const shareXButton = document.querySelector("#share-x");
-export const shareTelegramButton = document.querySelector("#share-telegram");
 export const shareMoreButton = document.querySelector("#share-more");
