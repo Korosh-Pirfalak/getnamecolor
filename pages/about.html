@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Learn about NameColor, a creative experiment that transforms names into unique colors."
+    />
+
+    <meta name="theme-color" content="#f8f9fc" />
+
+    <title>About NameColor — The Idea Behind Your Color</title>
+
+    <link rel="icon" href="../src/assets/icons/logo.png" type="image/png" />
+
+    <!-- Apply the saved theme before the page renders -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark" || savedTheme === null) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <link rel="stylesheet" href="../src/styles/input.css" />
+    <script type="module" src="../src/js/pages/about/index.js"></script>
+  </head>
+
+  <body class="overflow-x-hidden antialiased">
+    <!-- =======================================================
+         BACKGROUND COLOR FIELD
+         ======================================================= -->
+
+    {{> background-blobs}}
+
+    <!-- =======================================================
+         HEADER
+         ======================================================= -->
+
+    {{> header}}
+
+    <!-- =======================================================
+         MAIN
+         ======================================================= -->
+
+    <main>
+      <!-- =====================================================
+           HERO
+           ===================================================== -->
+
+      <section
+        class="relative flex min-h-[65vh] items-center justify-center px-5 py-24 sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto w-full max-w-5xl text-center">
+          <!-- Decoration -->
+
+          <div
+            class="color-spectrum mx-auto mb-8 flex w-fit items-center gap-1.5 rounded-full border border-[var(--page-border)] bg-[var(--page-surface)]/70 p-1.5 shadow-sm backdrop-blur"
+            aria-hidden="true"
+          >
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+          </div>
+
+          <!-- Heading -->
+
+          <p
+            class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+          >
+            About NameColor
+          </p>
+
+          <h1
+            class="mx-auto mt-5 max-w-4xl text-5xl leading-[1.05] font-black tracking-wide text-[var(--page-text)] sm:text-6xl lg:text-8xl"
+          >
+            A little color.
+
+            <span class="gradient-text block pb-5"> A lot of curiosity. </span>
+          </h1>
+
+          <!-- Description -->
+
+          <p
+            class="mx-auto mt-5 max-w-2xl text-base leading-8 text-[var(--page-text-secondary)] sm:text-lg"
+          >
+            NameColor is a small creative experiment that transforms your name
+            into a color. One name goes in, one unique color comes out.
+          </p>
+
+          <!-- CTA -->
+
+          <a
+            href="/"
+            class="group relative mt-10 inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98]"
+          >
+            <span
+              class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"
+            ></span>
+
+            <span class="relative">Discover your color</span>
+
+            <img
+              src="../src/assets/icons/arrow-right.svg"
+              alt=""
+              class="relative h-4 w-4 brightness-0 invert"
+            />
+          </a>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           THE IDEA
+           ===================================================== -->
+
+      <section
+        class="border-y border-[var(--page-border)] bg-[var(--page-surface)]/40 px-5 py-24 backdrop-blur-sm sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+          <!-- Text -->
+
+          <div>
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              The idea
+            </p>
+
+            <h2
+              class="mt-4 text-3xl leading-tight font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              Names are personal.
+
+              <span class="gradient-text">Colors are visual.</span>
+            </h2>
+
+            <p
+              class="mt-6 text-base leading-8 text-[var(--page-text-secondary)]"
+            >
+              Every name is made of letters, and every color is made of values.
+              NameColor brings these two worlds together through a simple
+              algorithm.
+            </p>
+
+            <p
+              class="mt-4 text-base leading-8 text-[var(--page-text-secondary)]"
+            >
+              The result isn't a random color picked from a list. Your name goes
+              through a deterministic process that produces a consistent color
+              every time.
+            </p>
+          </div>
+
+          <!-- Visual card -->
+
+          <div
+            class="relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-8 shadow-xl"
+          >
+            <div
+              class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-violet-500/20 blur-3xl"
+              aria-hidden="true"
+            ></div>
+
+            <div
+              class="absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-pink-500/20 blur-3xl"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative">
+              <p
+                class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--page-text-muted)]"
+              >
+                The concept
+              </p>
+
+              <div class="my-8 flex items-center justify-center gap-4">
+                <div
+                  class="flex h-20 w-20 items-center justify-center rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] text-3xl font-black text-[var(--page-text)] shadow-sm"
+                >
+                  A
+                </div>
+
+                <span class="text-2xl font-light text-[var(--page-text-muted)]">
+                  +
+                </span>
+
+                <div
+                  class="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-violet-500 to-pink-500 text-2xl font-black text-white shadow-lg"
+                >
+                  <img
+                    src="../src/assets/icons/sparkles.svg"
+                    alt=""
+                    class="h-9 w-9 brightness-0 invert"
+                  />
+                </div>
+
+                <span class="text-2xl font-light text-[var(--page-text-muted)]">
+                  =
+                </span>
+
+                <div
+                  class="h-20 w-20 rounded-2xl bg-linear-to-br from-cyan-400 via-violet-500 to-pink-500 shadow-lg"
+                ></div>
+              </div>
+
+              <div class="text-center">
+                <h3 class="text-xl font-black text-[var(--page-text)]">
+                  From letters to color
+                </h3>
+
+                <p
+                  class="mt-2 text-sm leading-6 text-[var(--page-text-secondary)]"
+                >
+                  A simple input. A creative transformation. A color of your
+                  own.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           HOW IT WORKS
+           ===================================================== -->
+
+      <section class="px-5 py-24 sm:px-8 lg:px-10">
+        <div class="mx-auto max-w-6xl">
+          <!-- Section heading -->
+
+          <div class="mx-auto max-w-2xl text-center">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              Behind the colors
+            </p>
+
+            <h2
+              class="mt-3 text-3xl font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              Simple idea. Interesting results.
+            </h2>
+
+            <p class="mt-4 leading-7 text-[var(--page-text-secondary)]">
+              Here's the basic idea behind turning a name into a color.
+            </p>
+          </div>
+
+          <!-- Cards -->
+
+          <div class="mt-14 grid gap-5 md:grid-cols-3">
+            <!-- CARD 1 -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-violet-500/10 blur-2xl transition duration-500 group-hover:bg-violet-500/20"
+              ></div>
+
+              <div
+                class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/10 dark:bg-violet-500"
+              >
+                <img
+                  src="../src/assets/icons/user.svg"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <p
+                class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+              >
+                01
+              </p>
+
+              <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                Your name
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]"
+              >
+                Everything starts with the name you enter. Each letter becomes
+                part of the input for the algorithm.
+              </p>
+            </article>
+
+            <!-- CARD 2 -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-pink-500/10 blur-2xl transition duration-500 group-hover:bg-pink-500/20"
+              ></div>
+
+              <div
+                class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-500/10 dark:bg-pink-500"
+              >
+                <img src="../src/assets/icons/cpu.svg" alt="" class="h-6 w-6" />
+              </div>
+
+              <p
+                class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+              >
+                02
+              </p>
+
+              <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                The algorithm
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]"
+              >
+                A deterministic calculation processes your name and generates
+                the values used to create its color.
+              </p>
+            </article>
+
+            <!-- CARD 3 -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-cyan-500/10 blur-2xl transition duration-500 group-hover:bg-cyan-500/20"
+              ></div>
+
+              <div
+                class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 dark:bg-cyan"
+              >
+                <img
+                  src="../src/assets/icons/palette.svg"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <p
+                class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+              >
+                03
+              </p>
+
+              <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                Your color
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]"
+              >
+                You get a consistent color along with its HEX, RGB and HSL
+                values, ready to explore and share.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           WHAT IT IS AND ISN'T
+           ===================================================== -->
+
+      <section
+        class="border-y border-[var(--page-border)] bg-[var(--page-surface)]/40 px-5 py-24 backdrop-blur-sm sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto max-w-5xl">
+          <div class="mx-auto max-w-2xl text-center">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              A little clarification
+            </p>
+
+            <h2
+              class="mt-3 text-3xl font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              Just for fun. Made with curiosity.
+            </h2>
+          </div>
+
+          <div class="mt-12 grid gap-5 md:grid-cols-2">
+            <!-- WHAT IT IS -->
+
+            <article
+              class="rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm"
+            >
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-500/10 text-xl dark:bg-violet-500"
+              >
+                <img
+                  src="../src/assets/icons/lightbulb.svg"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <h3 class="mt-5 text-xl font-bold text-[var(--page-text)]">
+                What NameColor is
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-7 text-[var(--page-text-secondary)]"
+              >
+                A creative tool that turns names into colors using a
+                deterministic algorithm. It's a small way to explore color,
+                experiment with names and share something personal.
+              </p>
+            </article>
+
+            <!-- WHAT IT IS NOT -->
+
+            <article
+              class="rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm"
+            >
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-2xl bg-pink-500/10 text-xl dark:bg-pink-500"
+              >
+                <img
+                  src="../src/assets/icons/flask.svg"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <h3 class="mt-5 text-xl font-bold text-[var(--page-text)]">
+                What NameColor isn't
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-7 text-[var(--page-text-secondary)]"
+              >
+                It isn't a personality test, a scientific analysis or a
+                definition of who you are. Your color is simply a creative
+                result generated from your name.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           FINAL CTA
+           ===================================================== -->
+
+      <section class="px-5 py-24 sm:px-8 lg:px-10">
+        <div
+          class="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] px-7 py-16 text-center shadow-2xl sm:px-12"
+        >
+          <!-- Color atmosphere -->
+
+          <div
+            class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-violet-600/20 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="absolute -right-20 bottom-[-5rem] h-64 w-64 rounded-full bg-pink-500/20 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              Your turn
+            </p>
+
+            <h2
+              class="mx-auto mt-4 max-w-2xl text-3xl leading-tight font-black text-[var(--page-text)] sm:text-5xl"
+            >
+              Ready to discover your color?
+            </h2>
+
+            <p
+              class="mx-auto mt-5 max-w-xl text-sm leading-7 text-[var(--page-text-secondary)] sm:text-base"
+            >
+              Enter your name and see what color comes out of it.
+            </p>
+
+            <a
+              href="/"
+              class="group relative mt-8 inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98]"
+            >
+              <span
+                class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"
+              ></span>
+
+              <span class="relative">Find my color</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         FOOTER
+         ======================================================= -->
+
+    {{> footer}}
+
+    <!-- =======================================================
+         THEME TOGGLE
+         ======================================================= -->
+
+    <script type="module">
+      const themeToggle = document.querySelector("#theme-toggle");
+
+      themeToggle?.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+
+        try {
+          localStorage.setItem("theme", isDark ? "dark" : "light");
+        } catch (error) {
+          // The theme still works for the current page.
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,10 +1,11 @@
-import { toggleTheme, saveTheme, updateThemeColor } from "./ui/theme.js";
-import { animateColorSpectrum } from "./ui/color-animation.js";
-import { validateForm } from "./utils/validation.js";
-import { nameForm, themeToggle, root } from "./dom.js";
-import { loadNameFromUrl, updateNameUrl } from "./utils/name-url.js";
-import { initShareModal } from "./ui/share-modal.js";
-import { initResultEvents } from "./ui/result-events.js";
+import { toggleTheme, saveTheme, updateThemeColor } from "../../ui/theme.js";
+
+import { animateColorSpectrum } from "../../ui/animation/color-spectrum.js";
+import { validateForm } from "../../utils/validation.js";
+import { nameForm, themeToggle, root } from "../../dom.js";
+import { loadNameFromUrl, updateNameUrl } from "../../utils/name-url.js";
+import { initShareModal } from "../../ui/share-modal.js";
+import { initResultEvents } from "../../ui/result-events.js";
 
 loadNameFromUrl();
 

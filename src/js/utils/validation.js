@@ -2,7 +2,7 @@ import { nameInput, errorContainer, errorSlot } from "../dom.js";
 import { displayError, resultCart } from "../ui/result.js";
 import { hashName } from "../color/hash.js";
 import { generateColor } from "../color/color.js";
-import { animateColor } from "../ui/color-animation.js";
+import { animateColor } from "../ui/animation/color-result.js";
 
 export function showNameColor(nameInputValue) {
   const hash = hashName(nameInputValue);

@@ -36,7 +36,7 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="./dist/output.css" />
+    <link rel="stylesheet" href="./src/styles/input.css" />
   </head>
 
   <body class="overflow-x-hidden antialiased">
@@ -44,45 +44,7 @@
          BACKGROUND COLOR FIELD
          ======================================================= -->
 
-    <div
-      class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      aria-hidden="true"
-    >
-      <!-- Purple -->
-      <div
-        class="color-blob blob-purple left-[-12rem] top-[-10rem] h-96 w-96"
-      ></div>
-
-      <!-- Pink -->
-      <div
-        class="color-blob blob-pink blob-delay-1 right-[-10rem] top-[5rem] h-[28rem] w-[28rem]"
-      ></div>
-
-      <!-- Blue -->
-      <div
-        class="color-blob blob-blue blob-delay-2 bottom-[-12rem] left-[0%] h-96 w-96"
-      ></div>
-
-      <!-- Cyan -->
-      <div
-        class="color-blob blob-cyan blob-delay-3 bottom-[-3%] right-[5%] h-72 w-72"
-      ></div>
-
-      <!-- Orange -->
-      <div
-        class="color-blob blob-orange blob-delay-4 left-[55%] top-[20%] h-64 w-64"
-      ></div>
-
-      <!-- Green -->
-      <div
-        class="color-blob blob-green blob-delay-2 right-[38%] bottom-[10%] h-64 w-64"
-      ></div>
-
-      <!-- Yellow -->
-      <div
-        class="color-blob blob-yellow blob-delay-1 left-[20%] top-[40%] h-52 w-52"
-      ></div>
-    </div>
+    {{> background-blobs}}
 
     <!-- =======================================================
          HEADER
@@ -573,6 +535,6 @@
     <!-- =======================================================
          JAVASCRIPT
          ======================================================= -->
-    <script src="./src/js/main.js" type="module"></script>
+    <script type="module" src="./src/js/pages/home/index.js"></script>
   </body>
 </html>

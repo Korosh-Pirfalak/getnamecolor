@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Learn about NameColor, a creative experiment that transforms names into unique colors."
+    />
+
+    <meta name="theme-color" content="#f8f9fc" />
+
+    <title>About NameColor — The Idea Behind Your Color</title>
+
+    <link rel="icon" href="/assets/logo-CBQetLUZ.png" type="image/png" />
+
+    <!-- Apply the saved theme before the page renders -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark" || savedTheme === null) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <script type="module" crossorigin src="/assets/about-CuXvSgBC.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/color-spectrum-BzovroyO.js">
+    <link rel="stylesheet" crossorigin href="/assets/color-spectrum-Cem3JqDS.css">
+  </head>
+
+  <body class="overflow-x-hidden antialiased">
+    <!-- =======================================================
+         BACKGROUND COLOR FIELD
+         ======================================================= -->
+
+    <div
+      class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      aria-hidden="true"
+    >
+      <!-- Purple -->
+      <div
+        class="color-blob blob-purple left-[-12rem] top-[-10rem] h-96 w-96"
+      ></div>
+    
+      <!-- Pink -->
+      <div
+        class="color-blob blob-pink blob-delay-1 right-[-10rem] top-[5rem] h-[28rem] w-[28rem]"
+      ></div>
+    
+      <!-- Blue -->
+      <div
+        class="color-blob blob-blue blob-delay-2 bottom-[-12rem] left-[0%] h-96 w-96"
+      ></div>
+    
+      <!-- Cyan -->
+      <div
+        class="color-blob blob-cyan blob-delay-3 bottom-[-3%] right-[5%] h-72 w-72"
+      ></div>
+    
+      <!-- Orange -->
+      <div class="color-blob blob-orange left-[55%] top-[20%] h-64 w-64"></div>
+    
+      <!-- Green -->
+      <div
+        class="color-blob blob-green blob-delay-2 right-[38%] bottom-[10%] h-64 w-64"
+      ></div>
+    
+      <!-- Yellow -->
+      <div
+        class="color-blob blob-yellow blob-delay-1 left-[20%] top-[40%] h-52 w-52"
+      ></div>
+    </div>
+
+    <!-- =======================================================
+         HEADER
+         ======================================================= -->
+
+    <header
+      class="relative z-20 border-b border-[var(--page-border)]/60 bg-[var(--page-background)]/60 backdrop-blur-xl"
+    >
+      <div
+        class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
+      >
+        <!-- Logo -->
+        <a href="/" class="group flex items-center gap-3">
+          <div
+            class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-violet-600 via-pink-500 to-orange-400 shadow-lg shadow-violet-500/20 transition duration-300 group-hover:rotate-3 group-hover:scale-105"
+          >
+            <img src="/assets/logo-CBQetLUZ.png" alt="" class="h-12 w-12" />
+    
+            <div
+              class="absolute inset-0 opacity-0 transition group-hover:opacity-100"
+            ></div>
+          </div>
+    
+          <span class="text-lg font-black tracking-tight text-[var(--page-text)]">
+            NameColor
+          </span>
+        </a>
+    
+        <!-- Navigation -->
+        <nav
+          class="hidden items-center gap-8 text-sm font-medium text-[var(--page-text-secondary)] md:flex"
+        >
+          <a
+            href="#how-it-works"
+            class="transition duration-200 hover:text-[var(--page-text)]"
+          >
+            How it works
+          </a>
+    
+          <a
+            href="#about"
+            class="transition duration-200 hover:text-[var(--page-text)]"
+          >
+            About
+          </a>
+        </nav>
+    
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            class="group flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)]/70 text-[var(--page-text-secondary)] shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:text-[var(--page-text)] hover:shadow-md"
+          >
+            <img
+              src="data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3cpath%20d='M12%203V4M12%2020V21M4%2012H3M6.31412%206.31412L5.5%205.5M17.6859%206.31412L18.5%205.5M6.31412%2017.69L5.5%2018.5001M17.6859%2017.69L18.5%2018.5001M21%2012H20M16%2012C16%2014.2091%2014.2091%2016%2012%2016C9.79086%2016%208%2014.2091%208%2012C8%209.79086%209.79086%208%2012%208C14.2091%208%2016%209.79086%2016%2012Z'%20stroke='%23ffffff'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e"
+              alt=""
+              class="hidden h-[18px] w-[18px] dark:block"
+            />
+    
+            <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20640%20640'%3e%3c!--!Font%20Awesome%20Free%207.3.1%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20Copyright%202026%20Fonticons,%20Inc.--%3e%3cpath%20fill='%23000000'%20d='M303.3%20112.7C196.2%20121.2%20112%20210.8%20112%20320C112%20434.9%20205.1%20528%20320%20528C353.3%20528%20384.7%20520.2%20412.6%20506.3C309.2%20482.9%20232%20390.5%20232%20280C232%20214.2%20259.4%20154.9%20303.3%20112.7zM64%20320C64%20178.6%20178.6%2064%20320%2064C339.4%2064%20358.4%2066.2%20376.7%2070.3C386.6%2072.5%20394%2080.8%20395.2%2090.8C396.4%20100.8%20391.2%20110.6%20382.1%20115.2C321.5%20145.4%20280%20207.9%20280%20280C280%20381.6%20362.4%20464%20464%20464C469%20464%20473.9%20463.8%20478.8%20463.4C488.9%20462.6%20498.4%20468.2%20502.6%20477.5C506.8%20486.8%20504.6%20497.6%20497.3%20504.6C451.3%20548.8%20388.8%20576%20320%20576C178.6%20576%2064%20461.4%2064%20320z'/%3e%3c/svg%3e" alt="" class="h-[18px] w-[18px] dark:hidden" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         MAIN
+         ======================================================= -->
+
+    <main>
+      <!-- =====================================================
+           HERO
+           ===================================================== -->
+
+      <section
+        class="relative flex min-h-[65vh] items-center justify-center px-5 py-24 sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto w-full max-w-5xl text-center">
+          <!-- Decoration -->
+
+          <div
+            class="color-spectrum mx-auto mb-8 flex w-fit items-center gap-1.5 rounded-full border border-[var(--page-border)] bg-[var(--page-surface)]/70 p-1.5 shadow-sm backdrop-blur"
+            aria-hidden="true"
+          >
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+            <span class="spectrum-dot h-2.5 w-2.5 rounded-full"></span>
+          </div>
+
+          <!-- Heading -->
+
+          <p
+            class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+          >
+            About NameColor
+          </p>
+
+          <h1
+            class="mx-auto mt-5 max-w-4xl text-5xl leading-[1.05] font-black tracking-wide text-[var(--page-text)] sm:text-6xl lg:text-8xl"
+          >
+            A little color.
+
+            <span class="gradient-text block pb-5"> A lot of curiosity. </span>
+          </h1>
+
+          <!-- Description -->
+
+          <p
+            class="mx-auto mt-5 max-w-2xl text-base leading-8 text-[var(--page-text-secondary)] sm:text-lg"
+          >
+            NameColor is a small creative experiment that transforms your name
+            into a color. One name goes in, one unique color comes out.
+          </p>
+
+          <!-- CTA -->
+
+          <a
+            href="/"
+            class="group relative mt-10 inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98]"
+          >
+            <span
+              class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"
+            ></span>
+
+            <span class="relative">Discover your color</span>
+
+            <img
+              src="data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='200px'%20height='200px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%20style='width:%20200px;%20height:%20200px;%20color:%20rgb(0,%200,%200);'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M13.4697%205.46967C13.7626%205.17678%2014.2374%205.17678%2014.5303%205.46967L20.5303%2011.4697C20.8232%2011.7626%2020.8232%2012.2374%2020.5303%2012.5303L14.5303%2018.5303C14.2374%2018.8232%2013.7626%2018.8232%2013.4697%2018.5303C13.1768%2018.2374%2013.1768%2017.7626%2013.4697%2017.4697L18.1893%2012.75H4C3.58579%2012.75%203.25%2012.4142%203.25%2012C3.25%2011.5858%203.58579%2011.25%204%2011.25H18.1893L13.4697%206.53033C13.1768%206.23744%2013.1768%205.76256%2013.4697%205.46967Z'%20fill='%23000000'/%3e%3c/g%3e%3c/svg%3e"
+              alt=""
+              class="relative h-4 w-4 brightness-0 invert"
+            />
+          </a>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           THE IDEA
+           ===================================================== -->
+
+      <section
+        class="border-y border-[var(--page-border)] bg-[var(--page-surface)]/40 px-5 py-24 backdrop-blur-sm sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+          <!-- Text -->
+
+          <div>
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              The idea
+            </p>
+
+            <h2
+              class="mt-4 text-3xl leading-tight font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              Names are personal.
+
+              <span class="gradient-text">Colors are visual.</span>
+            </h2>
+
+            <p
+              class="mt-6 text-base leading-8 text-[var(--page-text-secondary)]"
+            >
+              Every name is made of letters, and every color is made of values.
+              NameColor brings these two worlds together through a simple
+              algorithm.
+            </p>
+
+            <p
+              class="mt-4 text-base leading-8 text-[var(--page-text-secondary)]"
+            >
+              The result isn't a random color picked from a list. Your name goes
+              through a deterministic process that produces a consistent color
+              every time.
+            </p>
+          </div>
+
+          <!-- Visual card -->
+
+          <div
+            class="relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-8 shadow-xl"
+          >
+            <div
+              class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-violet-500/20 blur-3xl"
+              aria-hidden="true"
+            ></div>
+
+            <div
+              class="absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-pink-500/20 blur-3xl"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative">
+              <p
+                class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--page-text-muted)]"
+              >
+                The concept
+              </p>
+
+              <div class="my-8 flex items-center justify-center gap-4">
+                <div
+                  class="flex h-20 w-20 items-center justify-center rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] text-3xl font-black text-[var(--page-text)] shadow-sm"
+                >
+                  A
+                </div>
+
+                <span class="text-2xl font-light text-[var(--page-text-muted)]">
+                  +
+                </span>
+
+                <div
+                  class="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-violet-500 to-pink-500 text-2xl font-black text-white shadow-lg"
+                >
+                  <img
+                    src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20fill='%23000000'%20width='800px'%20height='800px'%20viewBox='0%200%20512%20512'%20id='icons'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M208,512a24.84,24.84,0,0,1-23.34-16l-39.84-103.6a16.06,16.06,0,0,0-9.19-9.19L32,343.34a25,25,0,0,1,0-46.68l103.6-39.84a16.06,16.06,0,0,0,9.19-9.19L184.66,144a25,25,0,0,1,46.68,0l39.84,103.6a16.06,16.06,0,0,0,9.19,9.19l103,39.63A25.49,25.49,0,0,1,400,320.52a24.82,24.82,0,0,1-16,22.82l-103.6,39.84a16.06,16.06,0,0,0-9.19,9.19L231.34,496A24.84,24.84,0,0,1,208,512Zm66.85-254.84h0Z'/%3e%3cpath%20d='M88,176a14.67,14.67,0,0,1-13.69-9.4L57.45,122.76a7.28,7.28,0,0,0-4.21-4.21L9.4,101.69a14.67,14.67,0,0,1,0-27.38L53.24,57.45a7.31,7.31,0,0,0,4.21-4.21L74.16,9.79A15,15,0,0,1,86.23.11,14.67,14.67,0,0,1,101.69,9.4l16.86,43.84a7.31,7.31,0,0,0,4.21,4.21L166.6,74.31a14.67,14.67,0,0,1,0,27.38l-43.84,16.86a7.28,7.28,0,0,0-4.21,4.21L101.69,166.6A14.67,14.67,0,0,1,88,176Z'/%3e%3cpath%20d='M400,256a16,16,0,0,1-14.93-10.26l-22.84-59.37a8,8,0,0,0-4.6-4.6l-59.37-22.84a16,16,0,0,1,0-29.86l59.37-22.84a8,8,0,0,0,4.6-4.6L384.9,42.68a16.45,16.45,0,0,1,13.17-10.57,16,16,0,0,1,16.86,10.15l22.84,59.37a8,8,0,0,0,4.6,4.6l59.37,22.84a16,16,0,0,1,0,29.86l-59.37,22.84a8,8,0,0,0-4.6,4.6l-22.84,59.37A16,16,0,0,1,400,256Z'/%3e%3c/svg%3e"
+                    alt=""
+                    class="h-9 w-9 brightness-0 invert"
+                  />
+                </div>
+
+                <span class="text-2xl font-light text-[var(--page-text-muted)]">
+                  =
+                </span>
+
+                <div
+                  class="h-20 w-20 rounded-2xl bg-linear-to-br from-cyan-400 via-violet-500 to-pink-500 shadow-lg"
+                ></div>
+              </div>
+
+              <div class="text-center">
+                <h3 class="text-xl font-black text-[var(--page-text)]">
+                  From letters to color
+                </h3>
+
+                <p
+                  class="mt-2 text-sm leading-6 text-[var(--page-text-secondary)]"
+                >
+                  A simple input. A creative transformation. A color of your
+                  own.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           HOW IT WORKS
+           ===================================================== -->
+
+      <section class="px-5 py-24 sm:px-8 lg:px-10">
+        <div class="mx-auto max-w-6xl">
+          <!-- Section heading -->
+
+          <div class="mx-auto max-w-2xl text-center">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              Behind the colors
+            </p>
+
+            <h2
+              class="mt-3 text-3xl font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              Simple idea. Interesting results.
+            </h2>
+
+            <p class="mt-4 leading-7 text-[var(--page-text-secondary)]">
+              Here's the basic idea behind turning a name into a color.
+            </p>
+          </div>
+
+          <!-- Cards -->
+
+          <div class="mt-14 grid gap-5 md:grid-cols-3">
+            <!-- CARD 1 -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-violet-500/10 blur-2xl transition duration-500 group-hover:bg-violet-500/20"
+              ></div>
+
+              <div
+                class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/10 dark:bg-violet-500"
+              >
+                <img
+                  src="data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3cpath%20d='M5%2021C5%2017.134%208.13401%2014%2012%2014C15.866%2014%2019%2017.134%2019%2021M16%207C16%209.20914%2014.2091%2011%2012%2011C9.79086%2011%208%209.20914%208%207C8%204.79086%209.79086%203%2012%203C14.2091%203%2016%204.79086%2016%207Z'%20stroke='%23000000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/g%3e%3c/svg%3e"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <p
+                class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+              >
+                01
+              </p>
+
+              <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                Your name
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]"
+              >
+                Everything starts with the name you enter. Each letter becomes
+                part of the input for the algorithm.
+              </p>
+            </article>
+
+            <!-- CARD 2 -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-pink-500/10 blur-2xl transition duration-500 group-hover:bg-pink-500/20"
+              ></div>
+
+              <div
+                class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-500/10 dark:bg-pink-500"
+              >
+                <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2016%2016'%20xmlns='http://www.w3.org/2000/svg'%20fill='%23000000'%20class='bi%20bi-cpu'%3e%3cpath%20d='M5%200a.5.5%200%200%201%20.5.5V2h1V.5a.5.5%200%200%201%201%200V2h1V.5a.5.5%200%200%201%201%200V2h1V.5a.5.5%200%200%201%201%200V2A2.5%202.5%200%200%201%2014%204.5h1.5a.5.5%200%200%201%200%201H14v1h1.5a.5.5%200%200%201%200%201H14v1h1.5a.5.5%200%200%201%200%201H14v1h1.5a.5.5%200%200%201%200%201H14a2.5%202.5%200%200%201-2.5%202.5v1.5a.5.5%200%200%201-1%200V14h-1v1.5a.5.5%200%200%201-1%200V14h-1v1.5a.5.5%200%200%201-1%200V14h-1v1.5a.5.5%200%200%201-1%200V14A2.5%202.5%200%200%201%202%2011.5H.5a.5.5%200%200%201%200-1H2v-1H.5a.5.5%200%200%201%200-1H2v-1H.5a.5.5%200%200%201%200-1H2v-1H.5a.5.5%200%200%201%200-1H2A2.5%202.5%200%200%201%204.5%202V.5A.5.5%200%200%201%205%200zm-.5%203A1.5%201.5%200%200%200%203%204.5v7A1.5%201.5%200%200%200%204.5%2013h7a1.5%201.5%200%200%200%201.5-1.5v-7A1.5%201.5%200%200%200%2011.5%203h-7zM5%206.5A1.5%201.5%200%200%201%206.5%205h3A1.5%201.5%200%200%201%2011%206.5v3A1.5%201.5%200%200%201%209.5%2011h-3A1.5%201.5%200%200%201%205%209.5v-3zM6.5%206a.5.5%200%200%200-.5.5v3a.5.5%200%200%200%20.5.5h3a.5.5%200%200%200%20.5-.5v-3a.5.5%200%200%200-.5-.5h-3z'/%3e%3c/svg%3e" alt="" class="h-6 w-6" />
+              </div>
+
+              <p
+                class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+              >
+                02
+              </p>
+
+              <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                The algorithm
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]"
+              >
+                A deterministic calculation processes your name and generates
+                the values used to create its color.
+              </p>
+            </article>
+
+            <!-- CARD 3 -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div
+                class="absolute right-[-3rem] top-[-3rem] h-32 w-32 rounded-full bg-cyan-500/10 blur-2xl transition duration-500 group-hover:bg-cyan-500/20"
+              ></div>
+
+              <div
+                class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 dark:bg-cyan"
+              >
+                <img
+                  src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M15.5%208.5H15.51M10.5%207.5H10.51M7.5%2011.5H7.51M12%2021C7.02944%2021%203%2016.9706%203%2012C3%207.02944%207.02944%203%2012%203C16.9706%203%2021%207.02944%2021%2012C21%2013.6569%2019.6569%2015%2018%2015H17.4C17.0284%2015%2016.8426%2015%2016.6871%2015.0246C15.8313%2015.1602%2015.1602%2015.8313%2015.0246%2016.6871C15%2016.8426%2015%2017.0284%2015%2017.4V18C15%2019.6569%2013.6569%2021%2012%2021ZM16%208.5C16%208.77614%2015.7761%209%2015.5%209C15.2239%209%2015%208.77614%2015%208.5C15%208.22386%2015.2239%208%2015.5%208C15.7761%208%2016%208.22386%2016%208.5ZM11%207.5C11%207.77614%2010.7761%208%2010.5%208C10.2239%208%2010%207.77614%2010%207.5C10%207.22386%2010.2239%207%2010.5%207C10.7761%207%2011%207.22386%2011%207.5ZM8%2011.5C8%2011.7761%207.77614%2012%207.5%2012C7.22386%2012%207%2011.7761%207%2011.5C7%2011.2239%207.22386%2011%207.5%2011C7.77614%2011%208%2011.2239%208%2011.5Z'%20stroke='%23000000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <p
+                class="mt-6 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+              >
+                03
+              </p>
+
+              <h3 class="mt-2 text-xl font-bold text-[var(--page-text)]">
+                Your color
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-6 text-[var(--page-text-secondary)]"
+              >
+                You get a consistent color along with its HEX, RGB and HSL
+                values, ready to explore and share.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           WHAT IT IS AND ISN'T
+           ===================================================== -->
+
+      <section
+        class="border-y border-[var(--page-border)] bg-[var(--page-surface)]/40 px-5 py-24 backdrop-blur-sm sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto max-w-5xl">
+          <div class="mx-auto max-w-2xl text-center">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              A little clarification
+            </p>
+
+            <h2
+              class="mt-3 text-3xl font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              Just for fun. Made with curiosity.
+            </h2>
+          </div>
+
+          <div class="mt-12 grid gap-5 md:grid-cols-2">
+            <!-- WHAT IT IS -->
+
+            <article
+              class="rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm"
+            >
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-500/10 text-xl dark:bg-violet-500"
+              >
+                <img
+                  src="data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='200px'%20height='200px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%20style='width:%20200px;%20height:%20200px;%20color:%20rgb(0,%200,%200);'%20stroke='%23000000'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%23CCCCCC'%20stroke-width='0.096'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3cpath%20d='M10%2019.5H14M10.6667%2022H13.3333'%20stroke='%23000000'%20stroke-width='1.5'%20stroke-linecap='round'/%3e%3cpath%20d='M7.41058%2013.6805L8.51463%2014.7196C8.82437%2015.0112%209%2015.4177%209%2015.843C9%2016.482%209.518%2017%2010.157%2017H13.843C14.482%2017%2015%2016.482%2015%2015.843C15%2015.4177%2015.1756%2015.0112%2015.4854%2014.7196L16.5894%2013.6805C18.1306%2012.2187%2018.9912%2010.2984%2018.9999%208.30193L19%208.21807C19%204.8069%2015.866%202%2012%202C8.13401%202%205%204.8069%205%208.21807L5.00007%208.30193C5.00875%2010.2984%205.86939%2012.2187%207.41058%2013.6805Z'%20stroke='%23000000'%20stroke-width='1.5'/%3e%3c/g%3e%3c/svg%3e"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <h3 class="mt-5 text-xl font-bold text-[var(--page-text)]">
+                What NameColor is
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-7 text-[var(--page-text-secondary)]"
+              >
+                A creative tool that turns names into colors using a
+                deterministic algorithm. It's a small way to explore color,
+                experiment with names and share something personal.
+              </p>
+            </article>
+
+            <!-- WHAT IT IS NOT -->
+
+            <article
+              class="rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm"
+            >
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-2xl bg-pink-500/10 text-xl dark:bg-pink-500"
+              >
+                <img
+                  src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='iso-8859-1'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20fill='%23000000'%20height='800px'%20width='800px'%20version='1.1'%20id='Layer_1'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%20452.581%20452.581'%20xml:space='preserve'%3e%3cg%20id='XMLID_807_'%3e%3cg%3e%3cpath%20d='M428.58,371.32c-2.344-3.772-128.738-207.153-133.259-214.428V30h4.195c8.284,0,15-6.716,15-15s-6.716-15-15-15%20c-6.162,0-140.193,0-146.453,0c-8.284,0-15,6.716-15,15s6.716,15,15,15h4.196v126.893C155.838,159.179,28.565,363.974,24,371.32%20c-21.979,35.367,3.516,81.261,45.174,81.261h314.232C425.046,452.581,450.569,406.702,428.58,371.32z%20M184.999,169.092%20c1.477-2.377,2.26-5.12,2.26-7.918V30h78.062v131.174c0,2.798,0.783,5.541,2.26,7.918l22.107,35.572H162.892L184.999,169.092z%20M383.406,422.581H69.173c-18.156,0-29.278-20.005-19.693-35.425l94.768-152.492h164.083l94.768,152.492%20C412.681,402.573,401.567,422.581,383.406,422.581z'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e"
+                  alt=""
+                  class="h-6 w-6"
+                />
+              </div>
+
+              <h3 class="mt-5 text-xl font-bold text-[var(--page-text)]">
+                What NameColor isn't
+              </h3>
+
+              <p
+                class="mt-3 text-sm leading-7 text-[var(--page-text-secondary)]"
+              >
+                It isn't a personality test, a scientific analysis or a
+                definition of who you are. Your color is simply a creative
+                result generated from your name.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           FINAL CTA
+           ===================================================== -->
+
+      <section class="px-5 py-24 sm:px-8 lg:px-10">
+        <div
+          class="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] px-7 py-16 text-center shadow-2xl sm:px-12"
+        >
+          <!-- Color atmosphere -->
+
+          <div
+            class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-violet-600/20 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="absolute -right-20 bottom-[-5rem] h-64 w-64 rounded-full bg-pink-500/20 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-violet-500"
+            >
+              Your turn
+            </p>
+
+            <h2
+              class="mx-auto mt-4 max-w-2xl text-3xl leading-tight font-black text-[var(--page-text)] sm:text-5xl"
+            >
+              Ready to discover your color?
+            </h2>
+
+            <p
+              class="mx-auto mt-5 max-w-xl text-sm leading-7 text-[var(--page-text-secondary)] sm:text-base"
+            >
+              Enter your name and see what color comes out of it.
+            </p>
+
+            <a
+              href="/"
+              class="group relative mt-8 inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98]"
+            >
+              <span
+                class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"
+              ></span>
+
+              <span class="relative">Find my color</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         FOOTER
+         ======================================================= -->
+
+    <footer class="border-t border-[var(--page-border)] px-5 py-8 sm:px-8 lg:px-10">
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row"
+      >
+        <p class="text-sm text-[var(--page-text-muted)]">
+          © 2026 NameColor. Made with curiosity.
+        </p>
+    
+        <div class="flex items-center gap-5">
+          <a
+            href="/pages/privacy-policy.html"
+            class="text-sm text-[var(--page-text-muted)] transition hover:text-[var(--page-text)]"
+          >
+            Privacy
+          </a>
+    
+          <a
+            href="https://github.com/Korosh-Pirfalak/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-[var(--page-text-muted)] transition hover:text-[var(--page-text)]"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =======================================================
+         THEME TOGGLE
+         ======================================================= -->
+
+  </body>
+</html>
