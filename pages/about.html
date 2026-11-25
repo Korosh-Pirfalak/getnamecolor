@@ -511,23 +511,5 @@
          ======================================================= -->
 
     {{> footer}}
-
-    <!-- =======================================================
-         THEME TOGGLE
-         ======================================================= -->
-
-    <script type="module">
-      const themeToggle = document.querySelector("#theme-toggle");
-
-      themeToggle?.addEventListener("click", () => {
-        const isDark = document.documentElement.classList.toggle("dark");
-
-        try {
-          localStorage.setItem("theme", isDark ? "dark" : "light");
-        } catch (error) {
-          // The theme still works for the current page.
-        }
-      });
-    </script>
   </body>
 </html>

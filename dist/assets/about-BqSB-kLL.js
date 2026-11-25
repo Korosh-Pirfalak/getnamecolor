@@ -1,1 +1,0 @@
-import{n as e,t}from"./theme-BTGmksrH.js";e(),t(),document.querySelector(`#theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);try{localStorage.setItem(`theme`,e?`dark`:`light`)}catch{}});
