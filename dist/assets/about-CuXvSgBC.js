@@ -1,1 +1,0 @@
-import{t as e}from"./color-spectrum-BzovroyO.js";e(),document.querySelector(`#theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);try{localStorage.setItem(`theme`,e?`dark`:`light`)}catch{}});
