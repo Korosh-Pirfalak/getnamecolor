@@ -1,0 +1,7 @@
+<!-- Apply the saved theme before the page renders -->
+<script>
+  try { const savedTheme = localStorage.getItem("theme"); if (savedTheme ===
+  "dark" || savedTheme === null) {
+  document.documentElement.classList.add("dark"); } } catch (error) {
+  document.documentElement.classList.add("dark"); }
+</script>

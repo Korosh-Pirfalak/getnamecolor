@@ -16,16 +16,12 @@
     <link rel="icon" href="/assets/logo-CBQetLUZ.png" type="image/png" />
 
     <!-- Apply the saved theme before the page renders -->
+    <!-- Apply the saved theme before the page renders -->
     <script>
-      try {
-        const savedTheme = localStorage.getItem("theme");
-
-        if (savedTheme === "dark" || savedTheme === null) {
-          document.documentElement.classList.add("dark");
-        }
-      } catch (error) {
-        document.documentElement.classList.add("dark");
-      }
+      try { const savedTheme = localStorage.getItem("theme"); if (savedTheme ===
+      "dark" || savedTheme === null) {
+      document.documentElement.classList.add("dark"); } } catch (error) {
+      document.documentElement.classList.add("dark"); }
     </script>
 
     <script type="module" crossorigin src="/assets/about-CMo2r7MZ.js"></script>
