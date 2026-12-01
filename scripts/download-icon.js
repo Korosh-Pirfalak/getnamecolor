@@ -5,6 +5,9 @@ const [iconId, ...args] = process.argv.slice(2);
 
 const force = args.includes("--force");
 
+const nameArg = args.find((arg) => arg.startsWith("--name="));
+const customName = nameArg?.slice("--name=".length);
+
 const outputDir = path.resolve("src/assets/icons");
 
 function exit(message) {
@@ -13,13 +16,19 @@ function exit(message) {
 }
 
 if (!iconId || !iconId.includes(":")) {
-  exit("Usage: npm run icon -- lucide:github");
+  exit("Usage: npm run icon -- lucide:github [--name=custom-name] [--force]");
 }
 
 const [prefix, iconName] = iconId.split(":");
 
 if (!/^[a-z0-9-]+$/.test(prefix) || !/^[a-z0-9-]+$/.test(iconName)) {
   exit("Invalid icon name.");
+}
+
+const fileName = customName || iconName;
+
+if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(fileName)) {
+  exit("Invalid file name. Use lowercase letters, numbers and hyphens.");
 }
 
 const packagePath = `@iconify-json/${prefix}/icons.json`;
@@ -53,13 +62,15 @@ const svg = [
 
 fs.mkdirSync(outputDir, { recursive: true });
 
-const outputPath = path.join(outputDir, `${iconName}.svg`);
+const outputPath = path.join(outputDir, `${fileName}.svg`);
 
 if (fs.existsSync(outputPath) && !force) {
-  exit(`File "${iconName}.svg" already exists. Use --force to overwrite.`);
+  exit(`File "${fileName}.svg" already exists. Use --force to overwrite.`);
 }
 
 fs.writeFileSync(outputPath, svg, "utf8");
 
-console.log(`\n✅ Icon downloaded successfully!`);
+console.log("\n✅ Icon downloaded successfully!");
+console.log(`📦 Collection: ${prefix}`);
+console.log(`🎨 Icon: ${iconName}`);
 console.log(`📁 ${path.relative(process.cwd(), outputPath)}\n`);
