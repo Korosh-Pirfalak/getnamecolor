@@ -1,14 +1,18 @@
 {
+  "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "icon": "node scripts/download-icon.js"
   },
   "dependencies": {
     "culori": "^4.0.2",
     "imurmurhash": "^0.1.4",
+    "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@iconify-json/lucide": "^1.2.163",
     "@tailwindcss/vite": "^4.3.5",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
