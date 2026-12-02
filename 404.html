@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="The page you're looking for couldn't be found. Return to NameColor and discover the color hidden inside your name."
+    />
+
+    <meta name="theme-color" content="#f8f9fc" />
+
+    <title>Page Not Found — NameColor</title>
+
+    <link rel="icon" href="./src/assets/icons/logo.png" type="image/png" />
+
+    <!-- Apply the saved theme before the page renders -->
+    {{> theme-init}}
+
+    <link rel="stylesheet" href="./src/styles/input.css" />
+  </head>
+
+  <body class="overflow-x-hidden antialiased">
+    <!-- =======================================================
+         BACKGROUND COLOR FIELD
+         ======================================================= -->
+
+    {{> background-blobs}}
+
+    <!-- =======================================================
+         HEADER
+         ======================================================= -->
+
+    {{> header}}
+
+    <!-- =======================================================
+         MAIN
+         ======================================================= -->
+
+    <main>
+      <section
+        class="relative flex min-h-[calc(100vh-5rem)] items-center justify-center px-5 py-24 sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto w-full max-w-4xl text-center">
+          <!-- Color spectrum decoration -->
+
+          {{> color-spectrum}}
+
+          <!-- Error code -->
+
+          <p
+            class="gradient-text text-[clamp(7rem,22vw,14rem)] leading-none font-black tracking-[0.02em]"
+            aria-hidden="true"
+          >
+            404
+          </p>
+
+          <!-- Heading -->
+
+          <h1
+            class="mx-auto mt-5 max-w-3xl text-3xl leading-tight font-black text-[var(--page-text)] sm:text-4xl lg:text-5xl"
+          >
+            Oops! Page not found.
+          </h1>
+
+          <!-- Description -->
+
+          <p
+            class="mx-auto mt-5 max-w-xl text-base leading-8 text-[var(--page-text-secondary)] sm:text-lg"
+          >
+            Looks like this page has wandered off the color spectrum. It may
+            have been moved, deleted, or the link might be incorrect.
+          </p>
+
+          <!-- Actions -->
+
+          <div
+            class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
+            <!-- Home button -->
+
+            <a
+              href="/"
+              class="group relative inline-flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98] sm:w-auto"
+            >
+              <span
+                class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"
+              ></span>
+
+              <span class="relative">Back to homepage</span>
+
+              <img
+                src="./src/assets/icons/arrow-right.svg"
+                alt=""
+                class="relative h-4 w-4 brightness-0 invert"
+              />
+            </a>
+
+            <!-- Secondary link -->
+
+            <a
+              href="/pages/how-it-works.html"
+              class="inline-flex h-14 w-full items-center justify-center rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] px-8 text-sm font-semibold text-[var(--page-text-secondary)] transition duration-200 hover:border-violet-400/50 hover:bg-[var(--page-surface-soft)] hover:text-[var(--page-text)] sm:w-auto"
+            >
+              Explore how it works
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         FOOTER
+         ======================================================= -->
+
+    {{> footer}}
+
+    <!-- =======================================================
+         JAVASCRIPT
+         ======================================================= -->
+
+    <script type="module" src="./src/js/pages/static-page/index.js"></script>
+  </body>
+</html>
