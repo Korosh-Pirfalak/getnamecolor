@@ -111,6 +111,44 @@
 }
 
 /* =========================================================
+   ICON MASKS
+   ========================================================= */
+
+.icon-mask {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: var(--brand);
+
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.icon-arrow-right-purple {
+  mask-image: url("../assets/icons/arrow-right-purple.svg");
+  -webkit-mask-image: url("../assets/icons/arrow-right-purple.svg");
+}
+
+.icon-alert {
+  mask-image: url("../assets/icons/alert.svg");
+  -webkit-mask-image: url("../assets/icons/alert.svg");
+}
+
+.icon-arrow-right {
+  mask-image: url("../assets/icons/arrow-right.svg");
+  -webkit-mask-image: url("../assets/icons/arrow-right.svg");
+}
+
+.icon-down-arrow {
+  mask-image: url("../assets/icons/down-arrow.svg");
+  -webkit-mask-image: url("../assets/icons/down-arrow.svg");
+}
+
+/* =========================================================
    BASE
    ========================================================= */
 

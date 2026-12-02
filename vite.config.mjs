@@ -14,6 +14,7 @@ export default defineConfig({
           import.meta.dirname,
           "pages/privacy-policy.html",
         ),
+        contact: resolve(import.meta.dirname, "pages/contact.html"),
       },
     },
   },

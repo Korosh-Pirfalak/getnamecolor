@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Get in touch with NameColor, share your feedback, report an issue, or support the project with a cryptocurrency donation."
+    />
+
+    <meta name="theme-color" content="#f8f9fc" />
+
+    <title>Contact NameColor — Get in Touch & Support</title>
+
+    <link rel="icon" href="../src/assets/icons/logo.png" type="image/png" />
+
+    <!-- Apply the saved theme before the page renders -->
+    {{> theme-init}}
+
+    <link rel="stylesheet" href="../src/styles/input.css" />
+    <script type="module" src="../src/js/pages/contact/index.js"></script>
+  </head>
+
+  <body class="overflow-x-hidden antialiased">
+    <!-- =======================================================
+         BACKGROUND COLOR FIELD
+         ======================================================= -->
+
+    {{> background-blobs}}
+
+    <!-- =======================================================
+         HEADER
+         ======================================================= -->
+
+    {{> header}}
+
+    <!-- =======================================================
+         MAIN
+         ======================================================= -->
+
+    <main>
+      <!-- =====================================================
+           HERO
+           ===================================================== -->
+
+      <section
+        class="relative flex min-h-[60vh] items-center justify-center px-5 py-24 sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto w-full max-w-5xl text-center">
+          <!-- Color spectrum decoration -->
+
+          {{> color-spectrum}}
+
+          <!-- Heading -->
+
+          <p
+            class="text-sm font-bold uppercase tracking-[0.2em] text-[var(--brand)]"
+          >
+            Contact
+          </p>
+
+          <h1
+            class="mx-auto mt-5 max-w-4xl text-5xl leading-[1.05] font-black tracking-wide text-[var(--page-text)] sm:text-6xl lg:text-8xl"
+          >
+            Let's talk.
+
+            <span class="gradient-text block pb-5"> We're listening. </span>
+          </h1>
+
+          <!-- Description -->
+
+          <p
+            class="mx-auto mt-5 max-w-2xl text-base leading-8 text-[var(--page-text-secondary)] sm:text-lg"
+          >
+            Have a question, an idea, or something you'd like to share? We'd
+            love to hear from you. You can also support the project and help
+            NameColor keep growing.
+          </p>
+
+          <!-- CTA -->
+
+          <div
+            class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          >
+            <a
+              href="#contact-options"
+              class="group relative inline-flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98] sm:w-auto"
+            >
+              <span
+                class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"
+              ></span>
+
+              <span class="relative">Get in touch</span>
+
+              <img
+                src="../src/assets/icons/arrow-right.svg"
+                alt=""
+                class="relative h-4 w-4 brightness-0 invert"
+              />
+            </a>
+
+            <a
+              href="#support"
+              class="inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface)] px-8 text-sm font-bold text-[var(--page-text)] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)] hover:shadow-lg active:translate-y-0 active:scale-[0.98] sm:w-auto"
+            >
+              Support NameColor
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           CONTACT OPTIONS
+           ===================================================== -->
+
+      <section
+        id="contact-options"
+        class="scroll-mt-24 border-y border-[var(--page-border)] bg-[var(--page-surface)]/40 px-5 py-24 backdrop-blur-sm sm:px-8 lg:px-10"
+      >
+        <div class="mx-auto max-w-6xl">
+          <!-- Section heading -->
+
+          <div class="mx-auto max-w-2xl text-center">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-[var(--brand)]"
+            >
+              Get in touch
+            </p>
+
+            <h2
+              class="mt-3 text-3xl font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              We'd love to hear from you.
+            </h2>
+
+            <p class="mt-4 leading-7 text-[var(--page-text-secondary)]">
+              Whether you have feedback, found a bug, or just want to say hello,
+              here are a couple of ways to reach us.
+            </p>
+          </div>
+
+          <!-- Contact cards -->
+
+          <div class="mt-14 grid gap-5 md:grid-cols-2">
+            <!-- EMAIL -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9"
+            >
+              <div
+                class="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[var(--color-purple)]/10 blur-3xl transition duration-500 group-hover:bg-[var(--color-purple)]/20"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative">
+                <!-- ICON PLACEHOLDER: Replace this block with an email SVG icon. -->
+
+                <div
+                  class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-purple)]/10 text-lg font-black text-[var(--brand)] dark:bg-purple-500"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="../src/assets/icons/mail.svg"
+                    alt=""
+                    class="h-7 w-7"
+                  />
+                </div>
+
+                <p
+                  class="mt-7 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+                >
+                  Email
+                </p>
+
+                <h3 class="mt-2 text-2xl font-black text-[var(--page-text)]">
+                  Send us a message.
+                </h3>
+
+                <p
+                  class="mt-3 max-w-md text-sm leading-7 text-[var(--page-text-secondary)]"
+                >
+                  Have a question, suggestion, or some feedback? Drop us an
+                  email and we'll be happy to hear from you.
+                </p>
+
+                <!-- Replace YOUR_EMAIL_ADDRESS with your public contact email. -->
+
+                <a
+                  href="mailto:koroshpirfalak1386@gmail.com"
+                  class="group/link mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--page-surface-soft)] px-5 py-3 text-sm font-bold text-[var(--brand)] transition hover:bg-[var(--brand)] hover:text-white"
+                >
+                  Email NameColor
+
+                  <span class="icon-mask icon-arrow-right-purple size-4"></span>
+                </a>
+              </div>
+            </article>
+
+            <!-- GITHUB -->
+
+            <article
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9"
+            >
+              <div
+                class="absolute -right-12 -top-12 h-40 w-40 rounded-full dark:bg-(--color-background)/10 blur-3xl transition duration-500 dark:group-hover:bg-[var(--color-background)]/20 bg-gray-200 group-hover:bg-gray-300"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative">
+                <!-- ICON PLACEHOLDER: Replace this block with a GitHub SVG icon. -->
+
+                <div
+                  class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-200 text-lg font-black dark:bg-[var(--color-background)]"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="../src/assets/icons/github.svg"
+                    alt=""
+                    class="h-6 w-6"
+                  />
+                </div>
+
+                <p
+                  class="mt-7 text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+                >
+                  GitHub
+                </p>
+
+                <h3 class="mt-2 text-2xl font-black text-[var(--page-text)]">
+                  Help improve the project.
+                </h3>
+
+                <p
+                  class="mt-3 max-w-md text-sm leading-7 text-[var(--page-text-secondary)]"
+                >
+                  Found a bug or have an idea for a new feature? Visit the
+                  project repository and share your feedback.
+                </p>
+
+                <a
+                  href="https://github.com/Korosh-Pirfalak/my-name-color/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group/link mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--page-surface-soft)] px-5 py-3 text-sm font-bold text-[var(--brand)] transition hover:bg-[var(--brand)] hover:text-white"
+                >
+                  Open an issue
+
+                  <span class="icon-mask icon-arrow-right-purple size-4"></span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SUPPORT NAMECOLOR
+           ===================================================== -->
+
+      <section id="support" class="scroll-mt-24 px-5 py-24 sm:px-8 lg:px-10">
+        <div class="mx-auto max-w-6xl">
+          <!-- Section heading -->
+
+          <div class="mx-auto max-w-2xl text-center">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-[var(--brand)]"
+            >
+              Support the project
+            </p>
+
+            <h2
+              class="mt-3 text-3xl font-black text-[var(--page-text)] sm:text-4xl"
+            >
+              Help NameColor grow.
+            </h2>
+
+            <p class="mt-4 leading-7 text-[var(--page-text-secondary)]">
+              NameColor is free to use. If you enjoy the project and would like
+              to support its development, you can make a voluntary donation
+              using one of the wallets below.
+            </p>
+          </div>
+
+          <!-- Wallet cards -->
+
+          <div class="mt-14 grid gap-5 sm:grid-cols-2">
+            <!-- BITCOIN -->
+
+            <article
+              data-wallet-card
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7"
+            >
+              <div
+                class="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[var(--color-yellow)]/10 blur-3xl transition duration-500 group-hover:bg-[var(--color-yellow)]/20"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative">
+                <!-- Wallet heading -->
+
+                <div class="flex items-center gap-4">
+                  <!-- ICON PLACEHOLDER: Replace ₿ with your Bitcoin SVG icon. -->
+
+                  <div
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-yellow)]/10 text-2xl font-black dark:bg-amber-500"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src="../src/assets/icons/bitcoin.svg"
+                      alt=""
+                      class="-rotate-12 w-7.5 h-7.5"
+                    />
+                  </div>
+
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-black text-[var(--page-text)]">
+                      Bitcoin
+                    </h3>
+
+                    <p class="mt-1 text-sm text-[var(--page-text-muted)]">
+                      BTC · Bitcoin network
+                    </p>
+                  </div>
+                </div>
+
+                <!-- QR Code -->
+
+                <div
+                  class="mt-7 flex flex-col items-center rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-5"
+                >
+                  <div
+                    class="flex size-40 items-center justify-center rounded-2xl bg-white p-2 sm:size-52 sm:p-3"
+                  >
+                    <canvas
+                      data-qr-code
+                      width="192"
+                      height="192"
+                      role="img"
+                      aria-label="Bitcoin donation QR code"
+                      class="block size-36! max-w-full sm:size-44!"
+                    ></canvas>
+                  </div>
+
+                  <p
+                    data-qr-fallback
+                    class="mt-3 hidden text-center text-xs text-[var(--page-text-muted)]"
+                  >
+                    QR code unavailable. Please copy the wallet address below.
+                  </p>
+
+                  <p
+                    class="mt-5 text-xs font-medium text-[var(--page-text-muted)]"
+                  >
+                    Scan to copy the wallet address
+                  </p>
+                </div>
+
+                <!-- Wallet address -->
+
+                <div class="mt-5">
+                  <p
+                    class="text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+                  >
+                    Wallet address
+                  </p>
+
+                  <div
+                    class="mt-2 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-4"
+                  >
+                    <code
+                      data-wallet-address
+                      class="block break-all text-xs leading-6 font-semibold text-[var(--page-text-secondary)] sm:text-sm"
+                      >bc1q9ukclllaxp79yu3cpkvvkyt0z87safwjvkj0d6</code
+                    >
+                  </div>
+                </div>
+
+                <!-- Copy button -->
+
+                <button
+                  type="button"
+                  data-copy-button
+                  class="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                >
+                  <img
+                    src="../src/assets/icons/copy.svg"
+                    alt=""
+                    class="h-4 w-4 brightness-0 invert"
+                  />
+
+                  <span data-copy-label>Copy address</span>
+                </button>
+
+                <p
+                  data-copy-status
+                  role="status"
+                  aria-live="polite"
+                  class="mt-3 min-h-5 text-center text-xs text-[var(--page-text-muted)]"
+                >
+                  Send BTC using the Bitcoin network only.
+                </p>
+              </div>
+            </article>
+
+            <!-- ETHEREUM -->
+
+            <article
+              data-wallet-card
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7"
+            >
+              <div
+                class="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[var(--color-blue)]/10 blur-3xl transition duration-500 group-hover:bg-[var(--color-blue)]/20"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative">
+                <!-- Wallet heading -->
+
+                <div class="flex items-center gap-4">
+                  <!-- ICON PLACEHOLDER: Replace Ξ with your Ethereum SVG icon. -->
+
+                  <div
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-blue)]/10 text-2xl font-black dark:bg-blue-500"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src="../src/assets/icons/ethereum.svg"
+                      alt=""
+                      class="h-6.5 w-6.5"
+                    />
+                  </div>
+
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-black text-[var(--page-text)]">
+                      Ethereum
+                    </h3>
+
+                    <p class="mt-1 text-sm text-[var(--page-text-muted)]">
+                      ETH · Ethereum network
+                    </p>
+                  </div>
+                </div>
+
+                <!-- QR Code -->
+
+                <div
+                  class="mt-7 flex flex-col items-center rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-5"
+                >
+                  <div
+                    class="flex size-40 items-center justify-center rounded-2xl bg-white p-2 sm:size-52 sm:p-3"
+                  >
+                    <canvas
+                      data-qr-code
+                      width="192"
+                      height="192"
+                      role="img"
+                      aria-label="Bitcoin donation QR code"
+                      class="block size-36! max-w-full sm:size-44!"
+                    ></canvas>
+                  </div>
+
+                  <p
+                    data-qr-fallback
+                    class="mt-3 hidden text-center text-xs text-[var(--page-text-muted)]"
+                  >
+                    QR code unavailable. Please copy the wallet address below.
+                  </p>
+
+                  <p
+                    class="mt-5 text-xs font-medium text-[var(--page-text-muted)]"
+                  >
+                    Scan to copy the wallet address
+                  </p>
+                </div>
+
+                <!-- Wallet address -->
+
+                <div class="mt-5">
+                  <p
+                    class="text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+                  >
+                    Wallet address
+                  </p>
+
+                  <div
+                    class="mt-2 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-4"
+                  >
+                    <code
+                      data-wallet-address
+                      class="block break-all text-xs leading-6 font-semibold text-[var(--page-text-secondary)] sm:text-sm"
+                      >0xD5EfD888371B94EfbBcA13e1b411681d1BaF1823</code
+                    >
+                  </div>
+                </div>
+
+                <!-- Copy button -->
+
+                <button
+                  type="button"
+                  data-copy-button
+                  class="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                >
+                  <img
+                    src="../src/assets/icons/copy.svg"
+                    alt=""
+                    class="h-4 w-4 brightness-0 invert"
+                  />
+
+                  <span data-copy-label>Copy address</span>
+                </button>
+
+                <p
+                  data-copy-status
+                  role="status"
+                  aria-live="polite"
+                  class="mt-3 min-h-5 text-center text-xs text-[var(--page-text-muted)]"
+                >
+                  Send ETH using the Ethereum network only.
+                </p>
+              </div>
+            </article>
+
+            <!-- SOLANA -->
+
+            <article
+              data-wallet-card
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7"
+            >
+              <div
+                class="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[var(--color-purple)]/10 blur-3xl transition duration-500 group-hover:bg-[var(--color-purple)]/20"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative">
+                <!-- Wallet heading -->
+
+                <div class="flex items-center gap-4">
+                  <!-- ICON PLACEHOLDER: Replace ◎ with your Solana SVG icon. -->
+
+                  <div
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-purple)]/10 text-2xl font-black dark:bg-purple-500"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src="../src/assets/icons/solana.svg"
+                      alt=""
+                      class="h-5.5 w-5.5"
+                    />
+                  </div>
+
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-black text-[var(--page-text)]">
+                      Solana
+                    </h3>
+
+                    <p class="mt-1 text-sm text-[var(--page-text-muted)]">
+                      SOL · Solana network
+                    </p>
+                  </div>
+                </div>
+
+                <!-- QR Code -->
+
+                <div
+                  class="mt-7 flex flex-col items-center rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-5"
+                >
+                  <div
+                    class="flex size-40 items-center justify-center rounded-2xl bg-white p-2 sm:size-52 sm:p-3"
+                  >
+                    <canvas
+                      data-qr-code
+                      width="192"
+                      height="192"
+                      role="img"
+                      aria-label="Bitcoin donation QR code"
+                      class="block size-36! max-w-full sm:size-44!"
+                    ></canvas>
+                  </div>
+
+                  <p
+                    data-qr-fallback
+                    class="mt-3 hidden text-center text-xs text-[var(--page-text-muted)]"
+                  >
+                    QR code unavailable. Please copy the wallet address below.
+                  </p>
+
+                  <p
+                    class="mt-5 text-xs font-medium text-[var(--page-text-muted)]"
+                  >
+                    Scan to copy the wallet address
+                  </p>
+                </div>
+
+                <!-- Wallet address -->
+
+                <div class="mt-5">
+                  <p
+                    class="text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+                  >
+                    Wallet address
+                  </p>
+
+                  <div
+                    class="mt-2 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-4"
+                  >
+                    <code
+                      data-wallet-address
+                      class="block break-all text-xs leading-6 font-semibold text-[var(--page-text-secondary)] sm:text-sm"
+                      >4jBVwSrgrEHTdLAcHbJiZFXn1shLW89L4fTzfN8C3tSJ</code
+                    >
+                  </div>
+                </div>
+
+                <!-- Copy button -->
+
+                <button
+                  type="button"
+                  data-copy-button
+                  class="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                >
+                  <img
+                    src="../src/assets/icons/copy.svg"
+                    alt=""
+                    class="h-4 w-4 brightness-0 invert"
+                  />
+
+                  <span data-copy-label>Copy address</span>
+                </button>
+
+                <p
+                  data-copy-status
+                  role="status"
+                  aria-live="polite"
+                  class="mt-3 min-h-5 text-center text-xs text-[var(--page-text-muted)]"
+                >
+                  Send SOL using the Solana network only.
+                </p>
+              </div>
+            </article>
+
+            <!-- TETHER -->
+
+            <article
+              data-wallet-card
+              class="group relative overflow-hidden rounded-3xl border border-[var(--page-border)] bg-[var(--page-surface)] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7"
+            >
+              <div
+                class="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[var(--color-green)]/10 blur-3xl transition duration-500 group-hover:bg-[var(--color-green)]/20"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative">
+                <!-- Wallet heading -->
+
+                <div class="flex items-center gap-4">
+                  <!-- ICON PLACEHOLDER: Replace ₮ with your Tether SVG icon. -->
+
+                  <div
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-green)]/10 text-2xl font-black dark:bg-emerald-500"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src="../src/assets/icons/tether.svg"
+                      alt=""
+                      class="h-7 w-7"
+                    />
+                  </div>
+
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-black text-[var(--page-text)]">
+                      Tether
+                    </h3>
+
+                    <p class="mt-1 text-sm text-[var(--page-text-muted)]">
+                      USDT · TRON (TRC20)
+                    </p>
+                  </div>
+                </div>
+
+                <!-- QR Code -->
+
+                <div
+                  class="mt-7 flex flex-col items-center rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-5"
+                >
+                  <div
+                    class="flex size-40 items-center justify-center rounded-2xl bg-white p-2 sm:size-52 sm:p-3"
+                  >
+                    <canvas
+                      data-qr-code
+                      width="192"
+                      height="192"
+                      role="img"
+                      aria-label="Bitcoin donation QR code"
+                      class="block size-36! max-w-full sm:size-44!"
+                    ></canvas>
+                  </div>
+
+                  <p
+                    data-qr-fallback
+                    class="mt-3 hidden text-center text-xs text-[var(--page-text-muted)]"
+                  >
+                    QR code unavailable. Please copy the wallet address below.
+                  </p>
+
+                  <p
+                    class="mt-5 text-xs font-medium text-[var(--page-text-muted)]"
+                  >
+                    Scan to copy the wallet address
+                  </p>
+                </div>
+
+                <!-- Wallet address -->
+
+                <div class="mt-5">
+                  <p
+                    class="text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+                  >
+                    Wallet address
+                  </p>
+
+                  <div
+                    class="mt-2 rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-4"
+                  >
+                    <code
+                      data-wallet-address
+                      class="block break-all text-xs leading-6 font-semibold text-[var(--page-text-secondary)] sm:text-sm"
+                      >TYsExYSGwov4E5Y6etsUvxnWGrpHV7aiut</code
+                    >
+                  </div>
+                </div>
+
+                <!-- Copy button -->
+
+                <button
+                  type="button"
+                  data-copy-button
+                  class="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                >
+                  <img
+                    src="../src/assets/icons/copy.svg"
+                    alt=""
+                    class="h-4 w-4 brightness-0 invert"
+                  />
+
+                  <span data-copy-label>Copy address</span>
+                </button>
+
+                <p
+                  data-copy-status
+                  role="status"
+                  aria-live="polite"
+                  class="mt-3 min-h-5 text-center text-xs text-[var(--page-text-muted)]"
+                >
+                  Send USDT using TRON (TRC20) only.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Donation notice -->
+
+          <div
+            class="mx-auto mt-8 flex max-w-4xl gap-3 rounded-2xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] p-5 sm:p-6"
+          >
+            <div
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)]/10 text-sm font-black text-[var(--brand)]"
+              aria-hidden="true"
+            >
+              <span class="icon-mask icon-alert size-5"></span>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-[var(--page-text)]">
+                Please check the network before sending.
+              </h3>
+
+              <p
+                class="mt-2 text-sm leading-7 text-[var(--page-text-secondary)]"
+              >
+                Only send the cryptocurrency using the exact network shown
+                above. For USDT, use TRON (TRC20) only. Sending funds through an
+                unsupported network or to an incorrect address may result in
+                permanent loss.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           THANK YOU
+           ===================================================== -->
+
+      <section class="px-5 pb-24 sm:px-8 lg:px-10">
+        <div
+          class="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] px-7 py-14 text-center shadow-xl sm:px-12 sm:py-16"
+        >
+          <!-- Color atmosphere -->
+
+          <div
+            class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[var(--color-purple)]/15 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-[var(--color-pink)]/15 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative">
+            <p
+              class="text-sm font-bold uppercase tracking-[0.2em] text-[var(--brand)]"
+            >
+              Thank you
+            </p>
+
+            <h2
+              class="mx-auto mt-4 max-w-2xl text-3xl leading-tight font-black text-[var(--page-text)] sm:text-5xl"
+            >
+              Every bit of support matters.
+            </h2>
+
+            <p
+              class="mx-auto mt-5 max-w-xl text-sm leading-7 text-[var(--page-text-secondary)] sm:text-base"
+            >
+              Whether you share feedback, report an issue, or support the
+              project, you're helping make NameColor better. Thank you for being
+              part of it.
+            </p>
+
+            <a
+              href="/"
+              class="group relative mt-8 inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-8 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/25 active:translate-y-0 active:scale-[0.98]"
+            >
+              <span
+                class="absolute inset-y-0 -left-20 w-14 skew-x-[-20deg] bg-white/25 blur-sm transition duration-700 group-hover:left-[120%]"
+              ></span>
+
+              <span class="relative">Back to NameColor</span>
+
+              <img
+                src="../src/assets/icons/arrow-right.svg"
+                alt=""
+                class="relative h-4 w-4 brightness-0 invert"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         FOOTER
+         ======================================================= -->
+
+    {{> footer}}
+  </body>
+</html>
