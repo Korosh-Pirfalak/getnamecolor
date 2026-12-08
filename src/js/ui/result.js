@@ -99,14 +99,21 @@ export function resultCart(name, color) {
       </div>
 
       <div class="p-6 sm:p-8">
-        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          class="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+        >
           <!-- Display the name used to generate the color -->
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]">
+          <div class="min-w-0 flex-1">
+            <p
+              class="text-xs font-bold uppercase tracking-wider text-[var(--page-text-muted)]"
+            >
               Your name
             </p>
 
-            <h2 id="result-name" class="mt-1 break-words text-2xl font-black text-[var(--page-text)]"></h2>
+            <h2
+              id="result-name"
+              class="mt-1 break-words text-2xl font-black text-[var(--page-text)]"
+            ></h2>
           </div>
 
           <!-- Copy the generated color in HEX format -->
@@ -114,14 +121,15 @@ export function resultCart(name, color) {
             id="copy-color"
             type="button"
             data-copy-value=""
-            class="inline-flex h-11 items-center justify-center gap-2 cursor-pointer rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-4 text-sm font-semibold text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+            class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-4 text-sm font-semibold         text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm"
           >
             <img
               id="copy-icon"
               alt=""
-              class="h-4 w-4 opacity-60 dark:brightness-0 dark:invert"
+              class="h-4 w-4 shrink-0 opacity-60 dark:brightness-0 dark:invert"
             />
-            Copy color
+
+            <span>Copy color</span>
           </button>
         </div>
 
