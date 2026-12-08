@@ -144,7 +144,7 @@ export function resultCart(name, color) {
             data-copy-format="hex"
             data-copy-value=""
             aria-label="Copy HEX color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md p-3 sm:p-4col-span-1 sm:col-span-2"
+            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4col-span-1 sm:col-span-2"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HEX</span>
