@@ -191,7 +191,9 @@
                 >
                   Email NameColor
 
-                  <span class="icon-mask icon-arrow-right-purple size-4"></span>
+                  <span
+                    class="icon-mask icon-arrow-right-purple size-4 transition"
+                  ></span>
                 </a>
               </div>
             </article>
@@ -206,7 +208,7 @@
                 aria-hidden="true"
               ></div>
 
-              <div class="relative">
+              <div class="relative flex h-full flex-col">
                 <!-- ICON PLACEHOLDER: Replace this block with a GitHub SVG icon. -->
 
                 <div
@@ -237,16 +239,37 @@
                   project repository and share your feedback.
                 </p>
 
-                <a
-                  href="https://github.com/Korosh-Pirfalak/my-name-color/issues"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group/link mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--page-surface-soft)] px-5 py-3 text-sm font-bold text-[var(--brand)] transition hover:bg-[var(--brand)] hover:text-white"
-                >
-                  Open an issue
+                <div class="mt-auto flex flex-wrap gap-3 pt-7">
+                  <a
+                    href="https://github.com/Korosh-Pirfalak/getnamecolor"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                  >
+                    View repository
 
-                  <span class="icon-mask icon-arrow-right-purple size-4"></span>
-                </a>
+                    <img
+                      src="../src/assets/icons/arrow-right.svg"
+                      alt=""
+                      class="h-4 w-4 brightness-0 invert"
+                    />
+                  </a>
+
+                  <a
+                    href="https://github.com/Korosh-Pirfalak/getnamecolor/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                  >
+                    Open an issue
+
+                    <img
+                      src="../src/assets/icons/arrow-right.svg"
+                      alt=""
+                      class="h-4 w-4 brightness-0 invert"
+                    />
+                  </a>
+                </div>
               </div>
             </article>
           </div>

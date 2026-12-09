@@ -148,6 +148,10 @@
   -webkit-mask-image: url("../assets/icons/down-arrow.svg");
 }
 
+.group\/link:hover .icon-mask {
+  background-color: white;
+}
+
 /* =========================================================
    BASE
    ========================================================= */
