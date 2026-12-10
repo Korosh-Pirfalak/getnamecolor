@@ -1,8 +1,8 @@
-import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mobile-menu-CXlXl6ti.js";var a=document.querySelector(`#name-input`),o=document.querySelector(`#name-form`);document.querySelector(`#theme-toggle`);var s=document.documentElement;document.querySelector(`meta[name='theme-color']`);var c=document.querySelector(`#result-container`);document.querySelector(`#copy-color`);var l=document.querySelector(`#error-container`),u=document.getElementById(`error-slot`),d=document.querySelector(`#toast-container`);document.querySelectorAll(`.color-spectrum .spectrum-dot`);var f=document.querySelector(`#share-modal`),p=document.querySelector(`#close-share-modal`),m=document.querySelector(`#share-image-preview`),h=document.querySelector(`#modal-download-image`),g=document.querySelector(`#modal-copy-link`),_=document.querySelector(`#share-more`),v=`data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M19.5%2012C19.5%2016.1421%2016.1421%2019.5%2012%2019.5C7.85786%2019.5%204.5%2016.1421%204.5%2012C4.5%207.85786%207.85786%204.5%2012%204.5C16.1421%204.5%2019.5%207.85786%2019.5%2012ZM21%2012C21%2016.9706%2016.9706%2021%2012%2021C7.02944%2021%203%2016.9706%203%2012C3%207.02944%207.02944%203%2012%203C16.9706%203%2021%207.02944%2021%2012ZM11.25%2013.5V8.25H12.75V13.5H11.25ZM11.25%2015.75V14.25H12.75V15.75H11.25Z'%20fill='%23c70639'/%3e%3c/g%3e%3c/svg%3e`,y=`data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M19.5%2012C19.5%2016.1421%2016.1421%2019.5%2012%2019.5C7.85786%2019.5%204.5%2016.1421%204.5%2012C4.5%207.85786%207.85786%204.5%2012%204.5C16.1421%204.5%2019.5%207.85786%2019.5%2012ZM21%2012C21%2016.9706%2016.9706%2021%2012%2021C7.02944%2021%203%2016.9706%203%2012C3%207.02944%207.02944%203%2012%203C16.9706%203%2021%207.02944%2021%2012ZM11.25%2013.5V8.25H12.75V13.5H11.25ZM11.25%2015.75V14.25H12.75V15.75H11.25Z'%20fill='%23e35870'/%3e%3c/g%3e%3c/svg%3e`,b=`data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M21%208C21%206.34315%2019.6569%205%2018%205H10C8.34315%205%207%206.34315%207%208V20C7%2021.6569%208.34315%2023%2010%2023H18C19.6569%2023%2021%2021.6569%2021%2020V8ZM19%208C19%207.44772%2018.5523%207%2018%207H10C9.44772%207%209%207.44772%209%208V20C9%2020.5523%209.44772%2021%2010%2021H18C18.5523%2021%2019%2020.5523%2019%2020V8Z'%20fill='%230F0F0F'/%3e%3cpath%20d='M6%203H16C16.5523%203%2017%202.55228%2017%202C17%201.44772%2016.5523%201%2016%201H6C4.34315%201%203%202.34315%203%204V18C3%2018.5523%203.44772%2019%204%2019C4.55228%2019%205%2018.5523%205%2018V4C5%203.44772%205.44772%203%206%203Z'%20fill='%230F0F0F'/%3e%3c/svg%3e`,x=null;function S(e,t=700){x!==null&&cancelAnimationFrame(x);let n=window.scrollY,r=document.documentElement.scrollHeight-window.innerHeight,i=Math.max(0,Math.min(e,r))-n;if(Math.abs(i)<2){x=null;return}let a=performance.now();function o(e){let r=e-a,s=Math.min(r/t,1),c=1-(1-s)**4;window.scrollTo({top:n+i*c,behavior:`instant`}),x=s<1?requestAnimationFrame(o):null}x=requestAnimationFrame(o)}function C(e,t){l.replaceChildren();let n=document.createElement(`div`);n.className=`animate-error-pop mx-auto mt-3 w-full max-w-2xl rounded-2xl border border-rose-200/70 bg-rose-50/80 p-4 text-sm text-rose-700 shadow-sm backdrop-blur-md dark:border-rose-400/20 dark:bg-rose-950/30 dark:text-rose-400`,n.setAttribute(`role`,`alert`);let r=document.createElement(`div`);r.className=`flex justify-center gap-2 items-center`;let i=document.createElement(`img`);i.alt=``,i.className=`error-icon h-5 w-5`;let a=document.createElement(`span`);a.className=`font-semibold`,a.textContent=e;let o=document.createElement(`p`);o.className=`mt-1 text-sm text-center`,o.textContent=t,r.append(i,a),n.append(r,o),l.replaceChildren(n),w(l),D(),u.classList.replace(`grid-rows-[0fr]`,`grid-rows-[1fr]`)}function ee(e){e.classList.add(`hidden`)}function w(e){e.classList.remove(`hidden`)}var T=null;function E(e,t){c.dataset.shareName=e,c.dataset.shareColor=t.hex,w(c),T={name:e,color:t},c.innerHTML=`
+import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mobile-menu-CWEXA8IE.js";var a=document.querySelector(`#name-input`),o=document.querySelector(`#name-form`);document.querySelector(`#theme-toggle`);var s=document.documentElement;document.querySelector(`meta[name='theme-color']`);var c=document.querySelector(`#result-container`);document.querySelector(`#copy-color`);var l=document.querySelector(`#error-container`),u=document.getElementById(`error-slot`),d=document.querySelector(`#toast-container`);document.querySelectorAll(`.color-spectrum .spectrum-dot`);var f=document.querySelector(`#share-modal`),p=document.querySelector(`#close-share-modal`),m=document.querySelector(`#share-image-preview`),h=document.querySelector(`#modal-download-image`),g=document.querySelector(`#modal-copy-link`),_=document.querySelector(`#share-more`),v=`data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M19.5%2012C19.5%2016.1421%2016.1421%2019.5%2012%2019.5C7.85786%2019.5%204.5%2016.1421%204.5%2012C4.5%207.85786%207.85786%204.5%2012%204.5C16.1421%204.5%2019.5%207.85786%2019.5%2012ZM21%2012C21%2016.9706%2016.9706%2021%2012%2021C7.02944%2021%203%2016.9706%203%2012C3%207.02944%207.02944%203%2012%203C16.9706%203%2021%207.02944%2021%2012ZM11.25%2013.5V8.25H12.75V13.5H11.25ZM11.25%2015.75V14.25H12.75V15.75H11.25Z'%20fill='%23c70639'/%3e%3c/g%3e%3c/svg%3e`,y=`data:image/svg+xml,%3c!DOCTYPE%20svg%20PUBLIC%20'-//W3C//DTD%20SVG%201.1//EN'%20'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Transformed%20by:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='SVGRepo_bgCarrier'%20stroke-width='0'/%3e%3cg%20id='SVGRepo_tracerCarrier'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cg%20id='SVGRepo_iconCarrier'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M19.5%2012C19.5%2016.1421%2016.1421%2019.5%2012%2019.5C7.85786%2019.5%204.5%2016.1421%204.5%2012C4.5%207.85786%207.85786%204.5%2012%204.5C16.1421%204.5%2019.5%207.85786%2019.5%2012ZM21%2012C21%2016.9706%2016.9706%2021%2012%2021C7.02944%2021%203%2016.9706%203%2012C3%207.02944%207.02944%203%2012%203C16.9706%203%2021%207.02944%2021%2012ZM11.25%2013.5V8.25H12.75V13.5H11.25ZM11.25%2015.75V14.25H12.75V15.75H11.25Z'%20fill='%23e35870'/%3e%3c/g%3e%3c/svg%3e`,b=`data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M21%208C21%206.34315%2019.6569%205%2018%205H10C8.34315%205%207%206.34315%207%208V20C7%2021.6569%208.34315%2023%2010%2023H18C19.6569%2023%2021%2021.6569%2021%2020V8ZM19%208C19%207.44772%2018.5523%207%2018%207H10C9.44772%207%209%207.44772%209%208V20C9%2020.5523%209.44772%2021%2010%2021H18C18.5523%2021%2019%2020.5523%2019%2020V8Z'%20fill='%230F0F0F'/%3e%3cpath%20d='M6%203H16C16.5523%203%2017%202.55228%2017%202C17%201.44772%2016.5523%201%2016%201H6C4.34315%201%203%202.34315%203%204V18C3%2018.5523%203.44772%2019%204%2019C4.55228%2019%205%2018.5523%205%2018V4C5%203.44772%205.44772%203%206%203Z'%20fill='%230F0F0F'/%3e%3c/svg%3e`,x=null;function S(e,t=700){x!==null&&cancelAnimationFrame(x);let n=window.scrollY,r=document.documentElement.scrollHeight-window.innerHeight,i=Math.max(0,Math.min(e,r))-n;if(Math.abs(i)<2){x=null;return}let a=performance.now();function o(e){let r=e-a,s=Math.min(r/t,1),c=1-(1-s)**4;window.scrollTo({top:n+i*c,behavior:`instant`}),x=s<1?requestAnimationFrame(o):null}x=requestAnimationFrame(o)}function C(e,t){l.replaceChildren();let n=document.createElement(`div`);n.className=`animate-error-pop mx-auto mt-3 w-full max-w-2xl rounded-2xl border border-rose-200/70 bg-rose-50/80 p-4 text-sm text-rose-700 shadow-sm backdrop-blur-md dark:border-rose-400/20 dark:bg-rose-950/30 dark:text-rose-400`,n.setAttribute(`role`,`alert`);let r=document.createElement(`div`);r.className=`flex justify-center gap-2 items-center`;let i=document.createElement(`img`);i.alt=``,i.className=`error-icon h-5 w-5`;let a=document.createElement(`span`);a.className=`font-semibold`,a.textContent=e;let o=document.createElement(`p`);o.className=`mt-1 text-sm text-center`,o.textContent=t,r.append(i,a),n.append(r,o),l.replaceChildren(n),w(l),D(),u.classList.replace(`grid-rows-[0fr]`,`grid-rows-[1fr]`)}function ee(e){e.classList.add(`hidden`)}function w(e){e.classList.remove(`hidden`)}var T=null;function E(e,t){c.dataset.shareName=e,c.dataset.shareColor=t.hex,w(c),T={name:e,color:t},c.innerHTML=`
     <div class="result-card-enter overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] text-left shadow-2xl">
       <div
         id="color-preview"
-        class="relative flex h-72 items-center justify-center overflow-hidden"
+        class="relative flex h-48 items-center justify-center overflow-hidden sm:h-72"
       >
         <!-- Decorative circles for the color preview -->
         <div class="absolute -left-24 -top-24 h-64 w-64 rounded-full border border-white/20"></div>
@@ -20,14 +20,14 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
           <p
             id="result-hex"
             data-copy-value=""
-            class="mt-3 cursor-pointer text-5xl font-black tracking-tight"
+            class="mt-2 cursor-pointer text-4xl font-black tracking-tight sm:mt-3 sm:text-5xl"
           ></p>
         </div>
       </div>
 
-      <div class="p-6 sm:p-8">
+      <div class="p-4 sm:p-8">
         <div
-          class="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+          class="flex min-w-0 items-center justify-between gap-3 sm:gap-6"
         >
           <!-- Display the name used to generate the color -->
           <div class="min-w-0 flex-1">
@@ -39,7 +39,7 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
 
             <h2
               id="result-name"
-              class="mt-1 break-words text-2xl font-black text-[var(--page-text)]"
+              class="mt-1 break-words text-xl font-black text-[var(--page-text)] sm:text-2xl"
             ></h2>
           </div>
 
@@ -48,7 +48,7 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
             id="copy-color"
             type="button"
             data-copy-value=""
-            class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-4 text-sm font-semibold         text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+            class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-3 text-xs font-semibold text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:h-11 sm:px-4 sm:text-sm"
           >
             <img
               id="copy-icon"
@@ -63,7 +63,7 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
         <!-- Display the color values in different formats -->
         <div
         id="color-values-grid"
-        class="mt-5 grid grid-cols-1 gap-2 sm:mt-7 sm:grid-cols-2 sm:gap-3"
+        class="mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:gap-3"
         >
           <!-- HEX -->
           <button
@@ -71,7 +71,7 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
             data-copy-format="hex"
             data-copy-value=""
             aria-label="Copy HEX color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4col-span-1 sm:col-span-2"
+            class="col-span-2 w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HEX</span>
@@ -93,7 +93,7 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
             data-copy-format="rgb"
             data-copy-value=""
             aria-label="Copy RGB color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
+            class="col-span-1 w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">RGB</span>
@@ -115,7 +115,7 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
             data-copy-format="hsl"
             data-copy-value=""
             aria-label="Copy HSL color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
+            class="col-span-1 w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HSL</span>
@@ -131,7 +131,7 @@ import{n as e,t}from"./rolldown-runtime-WkwZ5CU-.js";import{n,r,t as i}from"./mo
             </span>
           </button>
         </div>
-        <div class="mt-6">
+        <div class="mt-4">
           <button
             id="share-color"
             type="button"

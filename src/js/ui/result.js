@@ -75,7 +75,7 @@ export function resultCart(name, color) {
     <div class="result-card-enter overflow-hidden rounded-[2rem] border border-[var(--page-border)] bg-[var(--page-surface)] text-left shadow-2xl">
       <div
         id="color-preview"
-        class="relative flex h-72 items-center justify-center overflow-hidden"
+        class="relative flex h-48 items-center justify-center overflow-hidden sm:h-72"
       >
         <!-- Decorative circles for the color preview -->
         <div class="absolute -left-24 -top-24 h-64 w-64 rounded-full border border-white/20"></div>
@@ -93,14 +93,14 @@ export function resultCart(name, color) {
           <p
             id="result-hex"
             data-copy-value=""
-            class="mt-3 cursor-pointer text-5xl font-black tracking-tight"
+            class="mt-2 cursor-pointer text-4xl font-black tracking-tight sm:mt-3 sm:text-5xl"
           ></p>
         </div>
       </div>
 
-      <div class="p-6 sm:p-8">
+      <div class="p-4 sm:p-8">
         <div
-          class="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+          class="flex min-w-0 items-center justify-between gap-3 sm:gap-6"
         >
           <!-- Display the name used to generate the color -->
           <div class="min-w-0 flex-1">
@@ -112,7 +112,7 @@ export function resultCart(name, color) {
 
             <h2
               id="result-name"
-              class="mt-1 break-words text-2xl font-black text-[var(--page-text)]"
+              class="mt-1 break-words text-xl font-black text-[var(--page-text)] sm:text-2xl"
             ></h2>
           </div>
 
@@ -121,7 +121,7 @@ export function resultCart(name, color) {
             id="copy-color"
             type="button"
             data-copy-value=""
-            class="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-4 text-sm font-semibold         text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+            class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[var(--page-border)] bg-[var(--page-surface-soft)] px-3 text-xs font-semibold text-[var(--page-text-secondary)] transition duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:h-11 sm:px-4 sm:text-sm"
           >
             <img
               id="copy-icon"
@@ -136,7 +136,7 @@ export function resultCart(name, color) {
         <!-- Display the color values in different formats -->
         <div
         id="color-values-grid"
-        class="mt-5 grid grid-cols-1 gap-2 sm:mt-7 sm:grid-cols-2 sm:gap-3"
+        class="mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:gap-3"
         >
           <!-- HEX -->
           <button
@@ -144,7 +144,7 @@ export function resultCart(name, color) {
             data-copy-format="hex"
             data-copy-value=""
             aria-label="Copy HEX color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4col-span-1 sm:col-span-2"
+            class="col-span-2 w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HEX</span>
@@ -166,7 +166,7 @@ export function resultCart(name, color) {
             data-copy-format="rgb"
             data-copy-value=""
             aria-label="Copy RGB color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
+            class="col-span-1 w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">RGB</span>
@@ -188,7 +188,7 @@ export function resultCart(name, color) {
             data-copy-format="hsl"
             data-copy-value=""
             aria-label="Copy HSL color"
-            class="w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 sm:p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md col-span-1"
+            class="col-span-1 w-full cursor-pointer rounded-2xl bg-[var(--page-surface-soft)] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-4"
           >
             <span class="flex items-center justify-between gap-3">
               <span class="text-xs font-medium text-[var(--page-text-muted)]">HSL</span>
@@ -204,7 +204,7 @@ export function resultCart(name, color) {
             </span>
           </button>
         </div>
-        <div class="mt-6">
+        <div class="mt-4">
           <button
             id="share-color"
             type="button"
