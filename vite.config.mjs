@@ -30,6 +30,7 @@ export default defineConfig({
         logo: "/src/assets/icons/logo.png",
         sunIcon: "/src/assets/icons/sun.svg",
         moonIcon: "/src/assets/icons/moon.svg",
+        menuIcon: "/src/assets/icons/menu.svg",
       },
     }),
   ],

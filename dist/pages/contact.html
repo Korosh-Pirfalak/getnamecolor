@@ -51,11 +51,11 @@
       document.documentElement.classList.add("dark"); }
     </script>
 
-    <script type="module" crossorigin src="/assets/contact-CCkmQsGZ.js"></script>
+    <script type="module" crossorigin src="/assets/contact-BU_pm5W5.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
-    <link rel="modulepreload" crossorigin href="/assets/theme-uB_83rcs.js">
-    <link rel="modulepreload" crossorigin href="/assets/static-page-BAQR66d7.js">
-    <link rel="stylesheet" crossorigin href="/assets/theme--16dn5jY.css">
+    <link rel="modulepreload" crossorigin href="/assets/mobile-menu-CXlXl6ti.js">
+    <link rel="modulepreload" crossorigin href="/assets/static-page-OVK7Hqp5.js">
+    <link rel="stylesheet" crossorigin href="/assets/mobile-menu-B7mADb5X.css">
   </head>
 
   <body class="overflow-x-hidden antialiased">
@@ -156,6 +156,18 @@
     
         <!-- Actions -->
         <div class="flex items-center gap-2">
+    
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)]/70 text-[var(--page-text-secondary)] shadow-sm backdrop-blur transition duration-200 hover:text-[var(--page-text)] md:hidden"
+          >
+            <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3e%3cpath%20fill='none'%20stroke='%23000000'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='2'%20d='M4%205h16M4%2012h16M4%2019h16'%20/%3e%3c/svg%3e" alt="" class="h-[18px] w-[18px] brightness-0 dark:invert" />
+          </button>
+    
           <button
             id="theme-toggle"
             type="button"
@@ -172,6 +184,43 @@
           </button>
         </div>
       </div>
+    
+      <!-- Mobile Navigation -->
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        class="hidden border-t border-[var(--page-border)]/60 bg-[var(--page-background)]/95 px-5 py-4 backdrop-blur-xl md:hidden"
+      >
+        <div class="mx-auto flex max-w-7xl flex-col gap-1">
+          <a
+            href="/"
+            class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+          >
+            Home
+          </a>
+    
+          <a
+            href="/pages/how-it-works.html"
+            class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+          >
+            How it works
+          </a>
+    
+          <a
+            href="/pages/about.html"
+            class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+          >
+            About
+          </a>
+    
+          <a
+            href="/pages/contact.html"
+            class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+          >
+            Contact
+          </a>
+        </div>
+      </nav>
     </header>
 
     <!-- =======================================================

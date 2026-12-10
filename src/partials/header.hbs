@@ -49,6 +49,18 @@
 
     <!-- Actions -->
     <div class="flex items-center gap-2">
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)]/70 text-[var(--page-text-secondary)] shadow-sm backdrop-blur transition duration-200 hover:text-[var(--page-text)] md:hidden"
+      >
+        <img src="{{menuIcon}}" alt="" class="h-[18px] w-[18px] brightness-0 dark:invert" />
+      </button>
+
       <button
         id="theme-toggle"
         type="button"
@@ -65,4 +77,41 @@
       </button>
     </div>
   </div>
+
+  <!-- Mobile Navigation -->
+  <nav
+    id="mobile-menu"
+    aria-label="Mobile navigation"
+    class="hidden border-t border-[var(--page-border)]/60 bg-[var(--page-background)]/95 px-5 py-4 backdrop-blur-xl md:hidden"
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-1">
+      <a
+        href="/"
+        class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+      >
+        Home
+      </a>
+
+      <a
+        href="/pages/how-it-works.html"
+        class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+      >
+        How it works
+      </a>
+
+      <a
+        href="/pages/about.html"
+        class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+      >
+        About
+      </a>
+
+      <a
+        href="/pages/contact.html"
+        class="rounded-xl px-4 py-3 text-sm font-medium text-[var(--page-text-secondary)] transition hover:bg-[var(--page-surface)] hover:text-[var(--page-text)]"
+      >
+        Contact
+      </a>
+    </div>
+  </nav>
 </header>

@@ -7,6 +7,7 @@ import { initResultEvents } from "../../ui/result-events.js";
 import { initThemeToggle } from "../../ui/theme.js";
 import { updateWarningIcon } from "../../ui/result.js";
 import { updateToastIcons } from "../../ui/toast.js";
+import { initMobileMenu } from "../../ui/mobile-menu.js";
 
 loadNameFromUrl();
 
@@ -27,3 +28,4 @@ animateColorSpectrum();
 
 initShareModal();
 initResultEvents();
+initMobileMenu();
