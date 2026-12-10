@@ -48,15 +48,15 @@
     <!-- Apply the saved theme before the page renders -->
     <!-- Apply the saved theme before the page renders -->
     <script>
-      try { const savedTheme = localStorage.getItem("theme"); if (savedTheme ===
-      "dark" || savedTheme === null) {
-      document.documentElement.classList.add("dark"); } } catch (error) {
+      try { const savedTheme = localStorage.getItem("theme");
+      document.documentElement.classList.toggle( "dark", savedTheme === "dark" ||
+      savedTheme === null, ); } catch (error) {
       document.documentElement.classList.add("dark"); }
     </script>
 
-    <script type="module" crossorigin src="/assets/theme-DVI5Vca-.js"></script>
-    <script type="module" crossorigin src="/assets/static-page-BuUx9gYE.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/theme-BTUWSdDG.css">
+    <script type="module" crossorigin src="/assets/theme-uB_83rcs.js"></script>
+    <script type="module" crossorigin src="/assets/static-page-BAQR66d7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/theme--16dn5jY.css">
   </head>
 
   <body class="overflow-x-hidden antialiased">
@@ -1180,7 +1180,7 @@
           </a>
     
           <a
-            href="https://github.com/Korosh-Pirfalak/"
+            href="https://github.com/Korosh-Pirfalak/getnamecolor"
             target="_blank"
             rel="noopener noreferrer"
             class="text-sm text-[var(--page-text-muted)] transition hover:text-[var(--page-text)]"

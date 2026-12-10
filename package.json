@@ -4,7 +4,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "icon": "node scripts/download-icon.js"
+    "icon": "node scripts/download-icon.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "culori": "^4.0.2",
@@ -15,6 +16,7 @@
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.163",
     "@iconify-json/simple-icons": "^1.2.105",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",

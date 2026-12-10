@@ -45,17 +45,17 @@
     <!-- Apply the saved theme before the page renders -->
     <!-- Apply the saved theme before the page renders -->
     <script>
-      try { const savedTheme = localStorage.getItem("theme"); if (savedTheme ===
-      "dark" || savedTheme === null) {
-      document.documentElement.classList.add("dark"); } } catch (error) {
+      try { const savedTheme = localStorage.getItem("theme");
+      document.documentElement.classList.toggle( "dark", savedTheme === "dark" ||
+      savedTheme === null, ); } catch (error) {
       document.documentElement.classList.add("dark"); }
     </script>
 
-    <script type="module" crossorigin src="/assets/contact-XIc5zo-V.js"></script>
+    <script type="module" crossorigin src="/assets/contact-CCkmQsGZ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-WkwZ5CU-.js">
-    <link rel="modulepreload" crossorigin href="/assets/theme-DVI5Vca-.js">
-    <link rel="modulepreload" crossorigin href="/assets/static-page-BuUx9gYE.js">
-    <link rel="stylesheet" crossorigin href="/assets/theme-BTUWSdDG.css">
+    <link rel="modulepreload" crossorigin href="/assets/theme-uB_83rcs.js">
+    <link rel="modulepreload" crossorigin href="/assets/static-page-BAQR66d7.js">
+    <link rel="stylesheet" crossorigin href="/assets/theme--16dn5jY.css">
   </head>
 
   <body class="overflow-x-hidden antialiased">
@@ -349,7 +349,9 @@
                 >
                   Email NameColor
 
-                  <span class="icon-mask icon-arrow-right-purple size-4"></span>
+                  <span
+                    class="icon-mask icon-arrow-right-purple size-4 transition"
+                  ></span>
                 </a>
               </div>
             </article>
@@ -364,7 +366,7 @@
                 aria-hidden="true"
               ></div>
 
-              <div class="relative">
+              <div class="relative flex h-full flex-col">
                 <!-- ICON PLACEHOLDER: Replace this block with a GitHub SVG icon. -->
 
                 <div
@@ -395,16 +397,37 @@
                   project repository and share your feedback.
                 </p>
 
-                <a
-                  href="https://github.com/Korosh-Pirfalak/my-name-color/issues"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group/link mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--page-surface-soft)] px-5 py-3 text-sm font-bold text-[var(--brand)] transition hover:bg-[var(--brand)] hover:text-white"
-                >
-                  Open an issue
+                <div class="mt-auto flex flex-wrap gap-3 pt-7">
+                  <a
+                    href="https://github.com/Korosh-Pirfalak/getnamecolor"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                  >
+                    View repository
 
-                  <span class="icon-mask icon-arrow-right-purple size-4"></span>
-                </a>
+                    <img
+                      src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M13.4697%205.46967C13.7626%205.17678%2014.2374%205.17678%2014.5303%205.46967L20.5303%2011.4697C20.8232%2011.7626%2020.8232%2012.2374%2020.5303%2012.5303L14.5303%2018.5303C14.2374%2018.8232%2013.7626%2018.8232%2013.4697%2018.5303C13.1768%2018.2374%2013.1768%2017.7626%2013.4697%2017.4697L18.1893%2012.75H4C3.58579%2012.75%203.25%2012.4142%203.25%2012C3.25%2011.5858%203.58579%2011.25%204%2011.25H18.1893L13.4697%206.53033C13.1768%206.23744%2013.1768%205.76256%2013.4697%205.46967Z'%20fill='white'%20/%3e%3c/svg%3e"
+                      alt=""
+                      class="h-4 w-4 brightness-0 invert"
+                    />
+                  </a>
+
+                  <a
+                    href="https://github.com/Korosh-Pirfalak/getnamecolor/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[var(--brand-hover)] active:scale-[0.98]"
+                  >
+                    Open an issue
+
+                    <img
+                      src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M13.4697%205.46967C13.7626%205.17678%2014.2374%205.17678%2014.5303%205.46967L20.5303%2011.4697C20.8232%2011.7626%2020.8232%2012.2374%2020.5303%2012.5303L14.5303%2018.5303C14.2374%2018.8232%2013.7626%2018.8232%2013.4697%2018.5303C13.1768%2018.2374%2013.1768%2017.7626%2013.4697%2017.4697L18.1893%2012.75H4C3.58579%2012.75%203.25%2012.4142%203.25%2012C3.25%2011.5858%203.58579%2011.25%204%2011.25H18.1893L13.4697%206.53033C13.1768%206.23744%2013.1768%205.76256%2013.4697%205.46967Z'%20fill='white'%20/%3e%3c/svg%3e"
+                      alt=""
+                      class="h-4 w-4 brightness-0 invert"
+                    />
+                  </a>
+                </div>
               </div>
             </article>
           </div>
@@ -1028,7 +1051,7 @@
           </a>
     
           <a
-            href="https://github.com/Korosh-Pirfalak/"
+            href="https://github.com/Korosh-Pirfalak/getnamecolor"
             target="_blank"
             rel="noopener noreferrer"
             class="text-sm text-[var(--page-text-muted)] transition hover:text-[var(--page-text)]"
