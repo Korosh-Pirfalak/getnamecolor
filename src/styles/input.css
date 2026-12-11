@@ -394,23 +394,18 @@ body {
 html.name-result-pending #result-container {
   display: block;
   visibility: hidden;
-  min-height: 512px;
+  min-height: 665px;
 }
 
 @media (max-width: 724px) {
   html.name-result-pending #result-container {
-    min-height: 600px;
+    min-height: 665px;
   }
 }
 
 @media (max-width: 639px) {
   html.name-result-pending #result-container {
-    min-height: 735px;
-  }
-}
-@media (max-width: 280px) {
-  html.name-result-pending #result-container {
-    min-height: 745px;
+    min-height: 575px;
   }
 }
 
