@@ -8,7 +8,13 @@ NameColor is a web application that transforms your name into a unique color ide
 
 ## Preview
 
-![NameColor Preview](docs/screenshots/namecolor-preview.png)
+### Homepage
+
+![NameColor Homepage](docs/screenshots/namecolor-preview.png)
+
+### Generated Color Result
+
+![NameColor Result](docs/screenshots/namecolor-result.png)
 
 Try NameColor live: [https://getnamecolor.com](https://getnamecolor.com)
 
